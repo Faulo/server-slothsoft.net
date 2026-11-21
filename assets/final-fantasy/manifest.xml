@@ -13,29 +13,41 @@
         </fragment>
         <fragment name="home">
             <use-template ref="/final-fantasy/xsl/page" />
-            <use-document ref="//slothsoft@final-fantasy/i/api/data?view=home" name="data" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="home" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
         </fragment>
         <fragment name="editor">
             <use-template ref="/final-fantasy/xsl/page" />
-            <use-document ref="//slothsoft@final-fantasy/i/api/data?view=editor" name="data" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/editor" name="editor" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
             <link-module ref="/final-fantasy/js/editor" />
         </fragment>
         <fragment name="weapons">
             <use-template ref="/final-fantasy/xsl/page" />
-            <use-document ref="//slothsoft@final-fantasy/i/api/data?view=weapons" name="data" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="weapons" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
         </fragment>
         <fragment name="armor">
             <use-template ref="/final-fantasy/xsl/page" />
-            <use-document ref="//slothsoft@final-fantasy/i/api/data?view=armor" name="data" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="armor" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
         </fragment>
         <fragment name="spells">
             <use-template ref="/final-fantasy/xsl/page" />
-            <use-document ref="//slothsoft@final-fantasy/i/api/data?view=spells" name="data" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="spells" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
+        </fragment>
+        <fragment name="abilities">
+            <use-template ref="/final-fantasy/xsl/page" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="abilities" />
+            <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
+        </fragment>
+        <fragment name="enemies">
+            <use-template ref="/final-fantasy/xsl/page" />
+            <use-document ref="//slothsoft@final-fantasy/i/api/data" name="enemies" />
+            <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
+            <link-stylesheet ref="/final-fantasy/css/bestiary" />
+            <link-module ref="/final-fantasy/js/bestiary" />
         </fragment>
     </fragment>
 </assets>

@@ -107,12 +107,12 @@ const {firefox} = require(process.env.FF_PLAYWRIGHT_MODULE || 'playwright');
         assert.equal(await page.locator('#ff-errors').isVisible(), false);
         assert.ok(await page.locator('[data-character] h3').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).marginBottom === '0px')));
         // Hold an older preview until a newer selection has already been sent.
-        await page.route('**/slothsoft@final-fantasy/i/api/data?*', async route => {
+        await page.route('**/slothsoft@final-fantasy/i/api/editor?*', async route => {
             const response = await route.fetch();
             await new Promise(resolve => setTimeout(resolve, 500));
             await route.fulfill({response});
         }, {times: 1});
-        const olderPreview = page.waitForRequest(request => request.method() === 'POST' && request.url().includes('/i/api/data'));
+        const olderPreview = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/i/api/editor'));
         await setEquipped(page.locator('[data-character="0"] .ff-equipped').first(), false);
         await olderPreview;
         await setEquipped(page.locator('[data-character="0"] .ff-equipped').first(), true);

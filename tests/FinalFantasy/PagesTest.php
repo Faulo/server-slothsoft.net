@@ -69,6 +69,12 @@ final class PagesTest extends TestCase {
             self::assertStringNotContainsString('33-66 HP', $xpath->evaluate('string(//h:tr[@id="spell-17"]/h:td[@class="ff-prose"])'));
             self::assertStringContainsString('32-63 HP', $xpath->evaluate('string(//h:tr[@id="spell-17"]/h:td[@class="ff-prose"])'));
             self::assertStringContainsString('Always misses', $xpath->evaluate('string(//h:tr[@id="spell-7"]/h:td[@class="ff-prose"])'));
+            self::assertSame(3.0, $xpath->evaluate('count(//h:td[@class="ff-prose"]/h:p[h:sup/h:a])'));
+            foreach (['TMPR' => '#L8066-L8068', 'SABR' => '#L8066-L8068', 'XFER' => '#L8754-L8764'] as $spell => $lines) {
+                $link = '//h:tr[h:th="' . $spell . '"]/h:td[@class="ff-prose"]/h:p[normalize-space(text()[1]) = "No effect."]/h:sup/h:a';
+                self::assertSame('See the NES disassembly for ' . $spell, $xpath->evaluate('string(' . $link . '/@aria-label)'));
+                self::assertSame('https://github.com/Entroper/FF1Disassembly/blob/ea16eae0dc214eca85ad629cd8b778e3371797f7/Final%20Fantasy%20Disassembly/bank_0C.asm' . $lines, $xpath->evaluate('string(' . $link . '/@href)'));
+            }
             self::assertSame(0.0, $xpath->evaluate('count(//h:td[@class="ff-prose"]/h:p[contains(., "Cancels ")])'));
             self::assertSame('Deals 10-20 Fire damage to one enemy.', $xpath->evaluate('normalize-space(//h:tr[@id="spell-5"]/h:td[@class="ff-prose"])'));
             self::assertSame(1.0, $xpath->evaluate('count(//h:tr[@id="spell-2"]/h:td[@class="ff-prose"]/h:p[.="Only affects undead enemies."])'));
@@ -104,7 +110,7 @@ final class PagesTest extends TestCase {
         self::assertSame((float) $tables, $xpath->evaluate('count(//h:article[@class="ff-contain"]//h:table[ancestor::*[contains(@class, "ff-ui")]])'));
         self::assertSame(0.0, $xpath->evaluate('count(//h:article[contains(@class, "ff-ui")])'));
         self::assertSame(0.0, $xpath->evaluate('count(//h:article[@class="ff-contain"]//h:form[not(contains(@class, "ff-ui"))])'));
-        self::assertSame(0.0, $xpath->evaluate('count(//h:article[@class="ff-contain"]//h:a[not(starts-with(@href, "/FinalFantasy/I/"))])'));
+        self::assertSame($path === '/FinalFantasy/I/Spells/' ? 3.0 : 0.0, $xpath->evaluate('count(//h:article[@class="ff-contain"]//h:a[not(starts-with(@href, "/FinalFantasy/I/"))])'));
         self::assertSame(0.0, $xpath->evaluate('count(//h:article[@class="ff-contain"]//h:form[not(starts-with(@action, "/FinalFantasy/I/SaveEditor/?user="))])'));
     }
     
@@ -119,6 +125,7 @@ final class PagesTest extends TestCase {
         $xpath->registerNamespace('h', 'http://www.w3.org/1999/xhtml');
         $action = $xpath->evaluate('string(//h:form[@id="ff-editor"]/@action)');
         self::assertMatchesRegularExpression('~^/FinalFantasy/I/SaveEditor/\?user=[a-f0-9]{32}$~', $action);
+        self::assertSame(str_replace('/FinalFantasy/I/SaveEditor/', '/slothsoft@final-fantasy/i/api/editor', $action), $xpath->evaluate('string(//h:form[@id="ff-editor"]/@data-preview-url)'));
         foreach ($xpath->query('//h:fieldset[@data-character]/h:legend/h:span/h:span[1]/h:span[1]') as $name) {
             self::assertSame("\u{00A0}", $name->textContent);
         }

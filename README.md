@@ -7,7 +7,8 @@ The `/FinalFantasy/I/` section consumes XML and assets from the reusable
 [`slothsoft/final-fantasy`](https://github.com/Faulo/slothsoft-final-fantasy)
 Farah module. The overview is at `/FinalFantasy/`, and `/FinalFantasy/I/` redirects
 to the editor. It provides `/FinalFantasy/I/SaveEditor/`, `/FinalFantasy/I/Weapons/`,
-`/FinalFantasy/I/Armor/` and `/FinalFantasy/I/Spells/`. The editor currently edits
+`/FinalFantasy/I/Armor/`, `/FinalFantasy/I/Spells/`, `/FinalFantasy/I/Abilities/`
+and `/FinalFantasy/I/Enemies/`. The editor currently edits
 weapons, armor and equipped flags; reference pages read names, stats and class
 permissions from the original US ROM through savegame XML specifications.
 
@@ -28,8 +29,7 @@ reference lists use the editor's .5em outer inset and 1em panel gap.
 the shared catalog for the sitemap, indexes and floor panels, covering all 61
 standard map IDs once. Cardia includes the shared Dragon Caves map and both
 Bahamut floors. Map images come from the package's `i/gfx/map` asset; the site
-only supplies names and grouping. Composer uses the stable `slothsoft/final-fantasy`
-1.1 release for map rendering and acquisition counts.
+only supplies names and grouping.
 
 The editor gives each character a framed legend with the name above `L` and the
 level, and the class sprite to their right. Weapons
@@ -76,7 +76,7 @@ permission. Magic tables show only class/upgrade pairs with at least one learner
 in that school, determined from the ROM. This keeps Fighter/Knight for White Magic
 and Thief/Ninja for Black Magic; each row still dims classes unable to learn that
 particular spell. The package generates transparent eight-pose PNG sheets from the ROM
-at `/slothsoft@final-fantasy/i/gfx/class?class=0` (class IDs 0–11); CSS selects the
+at `/slothsoft@final-fantasy/i/gfx/class/0` (class IDs 0–11); CSS selects the
 standing pose. No extracted graphics are bundled with either project.
 Item names are plain Unicode text; the editor does not add separate icon previews.
 ROM/save names use the original menu font, generated as TrueType at
@@ -87,15 +87,15 @@ the site styling.
 
 The package owns the extraction specifications, domain schema, save editing,
 PHP classes, utility CSS and standalone HTML examples. This project owns the
-actual HTML in `assets/final-fantasy/xsl/page.xsl`, its links and form actions,
+HTML templates under `assets/final-fantasy/xsl/`, the links and form actions,
 layout composition and private ROM configuration. Its manifest
-transforms the package's XML data API directly; no package HTML pages are embedded.
-All FF presentation comes from the package's sixteen public utilities and
-semantic HTML defaults. Templates supply documented custom properties for
-scale, grid tracks, gaps, sprite URLs and option widths. No site-specific FF
-stylesheet is loaded. The retired `/final-fantasy/css/default` asset remains as
-an empty compatibility resource. See the package's `doc/design-system.md` for
-the contract. `ff-contain` bounds the outer article without theming it.
+transforms the package's catalog XML directly. The manifest's document names
+select the reference views, and the editor uses the separate `i/api/editor`
+endpoint for state and previews. The templates use the package's FF utilities
+and documented custom properties. Enemies adds a scoped stylesheet for the card
+layout. The retired `/final-fantasy/css/default` asset remains as an empty
+compatibility resource. See the package's `doc/design-system.md` for the utility
+contract. `ff-contain` bounds the outer article without theming it.
 
 The package CSS uses base sizes of 8px for text and 24px for sprite height; the
 site sets `--ff-scale: 2` on each panel for 16px text and 48px sprite height.
@@ -117,12 +117,20 @@ Accuracy and Element follow Effect. Accuracy shows the raw ROM hit bonus for
 damage, status, slow and morale effects; spells that ignore accuracy display "-".
 For damage spells, Accuracy affects the double-damage roll.
 Element decodes the ROM element mask, displaying "-" for non-elemental spells.
-Ineffective US-version spells remain identified as such in Effect.
+Spells labeled "No effect." link directly to the relevant US NES disassembly
+comments. The footnote uses the package's `sf1:effect-description/@source`.
 Multiword column headings wrap at spaces. Resistances appear inline, separated by
 the ROM font's comma glyph; the combined resistance reads "Poison, Stone".
 Borders and spacing scale with the font, and line height is 150%. The domain namespace is
 `http://schema.slothsoft.net/final-fantasy/i`; the schema is published at
 `farah://slothsoft@final-fantasy/schema/i/1.0`.
+
+Abilities lists all 26 enemy moves with their effects, accuracy, elements and
+links to the enemies that use them. Enemies has a name filter and 128 cards with
+sprites, stats and expandable battle details. Spells and abilities link to their
+reference rows in the order the enemy uses them, including repeated slots.
+The flee line gives the earliest party leader level at which the enemy can
+run at starting morale, or indicates it needs lower morale first.
 
 Set `FF1_ROM_PATH` to a private readable original US ROM in the PHP runtime.
 For local development, the default is `Final Fantasy (USA).nes` in this project
@@ -139,7 +147,7 @@ in the persistent `slothsoft_farah-data` volume. Set `FF1_ROM_PATH` on the
 The web document root is `/var/www/html`; the ROM is outside it and is not part
 of the application image or Jenkins publication.
 
-The site requires the stable `slothsoft/final-fantasy` 1.0 and
+The site requires the stable `slothsoft/final-fantasy` 2.0 and
 `slothsoft/savegame` 1.6 releases. The Final Fantasy package is resolved through
 its Git repository, and `composer.lock` records the deployed release revisions.
 
@@ -156,6 +164,8 @@ Unicode ROM glyphs, panel boundaries, palette and scaling. Screenshots omit
 native dropdown popups; those still require visual confirmation in Firefox.
 The check also supports production's XHTML output and verifies unchanged saves
 round-trip byte for byte, and equipment changes survive download and re-upload.
+The companion `tests/browser/final-fantasy-bestiary.cjs` checks the two reference
+pages, cross-links, enemy filtering and narrow-screen layout.
 
 The FF editor creates a random user ID on opening a fresh page. Its form actions
 and bookmark link retain `?user=...`; revisiting that URL loads the stored save.

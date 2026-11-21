@@ -16,6 +16,8 @@
                     <page name="Weapons" ref="/pages/final-fantasy/weapons" title="Weapons" status-active="" status-public="" />
                     <page name="Armor" ref="/pages/final-fantasy/armor" title="Armor" status-active="" status-public="" />
                     <page name="Spells" ref="/pages/final-fantasy/spells" title="Spells" status-active="" status-public="" />
+                    <page name="Abilities" ref="/pages/final-fantasy/abilities" title="Abilities" status-active="" status-public="" />
+                    <page name="Enemies" ref="/pages/final-fantasy/enemies" title="Enemies" status-active="" status-public="" />
                     <xsl:apply-templates select="*[@name='ff-maps']/maps/*" mode="ff-maps" />
                 </page>
             </page>

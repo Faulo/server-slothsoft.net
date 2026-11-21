@@ -155,6 +155,14 @@
                 <import ref="/api/default" />
                 <use-document ref="/final-fantasy/html/spells" name="content" />
             </fragment>
+            <fragment name="abilities">
+                <import ref="/api/default" />
+                <use-document ref="/final-fantasy/html/abilities" name="content" />
+            </fragment>
+            <fragment name="enemies">
+                <import ref="/api/default" />
+                <use-document ref="/final-fantasy/html/enemies" name="content" />
+            </fragment>
         </fragment>
         <fragment name="ambermoon">
             <fragment name="description">

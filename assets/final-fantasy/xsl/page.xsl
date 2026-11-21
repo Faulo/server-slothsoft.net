@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:sf1="http://schema.slothsoft.net/final-fantasy/i" xmlns:exsl="http://exslt.org/common" xmlns:lio="http://schema.slothsoft.net/xslt" exclude-result-prefixes="sf1 exsl lio">
+<xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:sf1="http://schema.slothsoft.net/final-fantasy/i" xmlns:sfm="http://schema.slothsoft.net/farah/module" xmlns:exsl="http://exslt.org/common" xmlns:lio="http://schema.slothsoft.net/xslt" exclude-result-prefixes="sf1 sfm exsl lio">
     <xsl:import href="farah://slothsoft@farah/xsl/date.functions" />
+    <xsl:include href="farah://slothsoft@slothsoft.net/final-fantasy/xsl/bestiary" />
     <!-- D4-E1, retaining the unused E0 tile in the private-use area. -->
     <xsl:variable name="item-glyphs" select="'&#x1F5E1;&#x1F528;&#x1F52A;&#x1FA93;&#x1FA84;&#x1F962;&#x1F9BA;&#x26E8;&#x1FA96;&#x1F9E4;&#x1F48D;&#x1F455;&#xE0E0;&#x1F9F4;'" />
     <xsl:key name="classes" match="sf1:classes/sf1:class" use="@id" />
@@ -8,35 +9,44 @@
     <xsl:key name="spell-schools" match="sf1:spells/sf1:spell" use="@school" />
     <xsl:key name="spells" match="sf1:spells/sf1:spell" use="@id" />
     <xsl:template match="/*">
+        <xsl:variable name="catalog" select="sfm:document-info/sf1:final-fantasy" />
+        <xsl:variable name="view" select="$catalog/../@name" />
         <article class="ff-contain">
             <xsl:choose>
-                <xsl:when test=".//sf1:final-fantasy[@view = 'weapons' or @view = 'armor' or @view = 'spells'][not(sf1:unavailable)]">
+                <xsl:when test="($view = 'weapons' or $view = 'armor' or $view = 'spells' or $view = 'abilities') and not($catalog/sf1:unavailable)">
                     <div class="ff-ui ff-grid ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-columns: minmax(0, 1fr); --ff-gap: 1em; --ff-scroll-padding: .5em">
-                        <xsl:apply-templates select=".//sf1:final-fantasy" />
+                        <xsl:apply-templates select="$catalog" />
                     </div>
                 </xsl:when>
                 <xsl:otherwise>
-                    <xsl:apply-templates select=".//sf1:final-fantasy" />
+                    <xsl:apply-templates select="$catalog" />
                 </xsl:otherwise>
             </xsl:choose>
         </article>
     </xsl:template>
     <xsl:template match="sf1:final-fantasy">
+        <xsl:variable name="view" select="../@name" />
         <xsl:choose>
-            <xsl:when test="@view = 'home'">
+            <xsl:when test="$view = 'home'">
                 <h2>About</h2>
                 <p>This is a savegame editor for the NES version of Final Fantasy (Square 1987).</p>
-                <p>There's also a few pages with helpful info about the game's items and spells.</p>
+                <p>The reference pages cover equipment, spells, enemy abilities, enemies and maps.</p>
             </xsl:when>
             <xsl:when test="sf1:unavailable">
                 <p role="status">
                     <xsl:value-of select="sf1:unavailable" />
                 </p>
             </xsl:when>
-            <xsl:when test="@view = 'editor'">
+            <xsl:when test="$view = 'editor'">
                 <xsl:call-template name="editor" />
             </xsl:when>
-            <xsl:when test="@view = 'weapons'">
+            <xsl:when test="$view = 'abilities'">
+                <xsl:call-template name="abilities" />
+            </xsl:when>
+            <xsl:when test="$view = 'enemies'">
+                <xsl:call-template name="enemies" />
+            </xsl:when>
+            <xsl:when test="$view = 'weapons'">
 
                 <fieldset class="ff-ui ff-panel" style="--ff-scale: 2">
                     <legend>Weapons</legend>
@@ -87,7 +97,7 @@
                     </div>
                 </fieldset>
             </xsl:when>
-            <xsl:when test="@view = 'armor'">
+            <xsl:when test="$view = 'armor'">
                 <xsl:for-each select="sf1:armor/sf1:item[generate-id() = generate-id(key('armor-categories', @category)[1])]">
                     <xsl:sort select="@category" data-type="number" />
                     <fieldset class="ff-ui ff-panel" style="--ff-scale: 2">
@@ -147,7 +157,7 @@
                     </fieldset>
                 </xsl:for-each>
             </xsl:when>
-            <xsl:when test="@view = 'spells'">
+            <xsl:when test="$view = 'spells'">
                 <xsl:for-each select="sf1:spells/sf1:spell[generate-id() = generate-id(key('spell-schools', @school)[1])]">
                     <xsl:sort select="@school" order="descending" />
                     <fieldset class="ff-ui ff-panel" style="--ff-scale: 2">
@@ -185,23 +195,8 @@
                                             <td>
                                                 <xsl:call-template name="classes" />
                                             </td>
-                                            <td class="ff-prose">
-                                                <xsl:for-each select="sf1:effect-description/sf1:line">
-                                                    <p>
-                                                        <xsl:value-of select="." />
-                                                    </p>
-                                                </xsl:for-each>
-                                            </td>
-                                            <td class="ff-number">
-                                                <xsl:choose>
-                                                    <!-- Damage uses accuracy for double damage; status, slow and morale
-                                                         effects use it to determine whether they apply. -->
-                                                    <xsl:when test="@effect = 1 or @effect = 2 or @effect = 3 or @effect = 4 or @effect = 5">
-                                                        <xsl:value-of select="@hit" />
-                                                    </xsl:when>
-                                                    <xsl:otherwise>-</xsl:otherwise>
-                                                </xsl:choose>
-                                            </td>
+                                            <xsl:call-template name="effect-description" />
+                                            <xsl:call-template name="accuracy" />
                                             <td>
                                                 <xsl:call-template name="resistance">
                                                     <xsl:with-param name="mask" select="number(@element-mask)" />
@@ -216,6 +211,32 @@
                 </xsl:for-each>
             </xsl:when>
         </xsl:choose>
+    </xsl:template>
+    <xsl:template name="effect-description">
+        <td class="ff-prose">
+            <xsl:for-each select="sf1:effect-description/sf1:line">
+                <p>
+                    <xsl:value-of select="." />
+                    <xsl:if test="position() = 1 and ../@source">
+                        <xsl:text> </xsl:text>
+                        <sup>
+                            <a href="{../@source}" aria-label="See the NES disassembly for {../../@name}">*</a>
+                        </sup>
+                    </xsl:if>
+                </p>
+            </xsl:for-each>
+        </td>
+    </xsl:template>
+    <xsl:template name="accuracy">
+        <td class="ff-number">
+            <xsl:choose>
+                <!-- Damage uses accuracy for double damage; status, slow and morale effects use it to determine whether they apply. -->
+                <xsl:when test="@effect = 1 or @effect = 2 or @effect = 3 or @effect = 4 or @effect = 5">
+                    <xsl:value-of select="@hit" />
+                </xsl:when>
+                <xsl:otherwise>-</xsl:otherwise>
+            </xsl:choose>
+        </td>
     </xsl:template>
     <xsl:template name="item-name">
         <xsl:choose>
@@ -259,7 +280,7 @@
                 <span class="ff-class-sprite ff-portrait" data-class="{@id}" data-allowed="{@id = $allowed}"
                       role="img" aria-label="{$label}">
                     <xsl:attribute name="style">
-                        <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class?class=</xsl:text>
+                        <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class/</xsl:text>
                         <xsl:value-of select="@id" />
                         <xsl:text>')</xsl:text>
                     </xsl:attribute>
@@ -332,7 +353,7 @@
         <h2>About</h2>
         <p>A savegame editor for Final Fantasy I. Upload an NES battery save, make changes, then download.</p>
         <p>The bookmark URL can be used to return to the save.</p>
-        <form action="/FinalFantasy/I/SaveEditor/?user={@user}" data-preview-url="/slothsoft@final-fantasy/i/api/data?view=editor&amp;user={@user}" method="post" enctype="multipart/form-data" id="ff-editor" class="ff-ui ff-row ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-wrap: wrap; --ff-align: start; --ff-gap: 1em; --ff-scroll-padding: .5em">
+        <form action="/FinalFantasy/I/SaveEditor/?user={@user}" data-preview-url="/slothsoft@final-fantasy/i/api/editor?user={@user}" method="post" enctype="multipart/form-data" id="ff-editor" class="ff-ui ff-row ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-wrap: wrap; --ff-align: start; --ff-gap: 1em; --ff-scroll-padding: .5em">
             <div class="ff-grid ff-fit" style="--ff-columns: minmax(0, 1fr); --ff-max-width: 25em">
                 <div id="ff-metadata" class="ff-panel" style="--ff-background: var(--ff-blue)">
                     <xsl:if test="sf1:editor/@modified">
@@ -390,7 +411,7 @@
                                     <span class="ff-class-sprite" data-class="{@class}" role="img"
                                           aria-label="{key('classes', @class)/@name}">
                                         <xsl:attribute name="style">
-                                            <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class?class=</xsl:text>
+                                            <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class/</xsl:text>
                                             <xsl:value-of select="@class" />
                                             <xsl:text>')</xsl:text>
                                         </xsl:attribute>

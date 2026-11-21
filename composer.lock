@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "85ab2c176104df6e3fb98093af4aee77",
+    "content-hash": "5bc1c1f5350387f35dcdc3f6fce816e2",
     "packages": [
         {
             "name": "guzzlehttp/psr7",
@@ -1588,16 +1588,16 @@
         },
         {
             "name": "slothsoft/final-fantasy",
-            "version": "1.1.1",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-final-fantasy.git",
-                "reference": "5edb6ca846084836ecf4a7f4434696b5da01c0f7"
+                "reference": "b3f6c066ce09b76e534ecab0db5e4ae20b30dcda"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/5edb6ca846084836ecf4a7f4434696b5da01c0f7",
-                "reference": "5edb6ca846084836ecf4a7f4434696b5da01c0f7",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/b3f6c066ce09b76e534ecab0db5e4ae20b30dcda",
+                "reference": "b3f6c066ce09b76e534ecab0db5e4ae20b30dcda",
                 "shasum": ""
             },
             "require": {
@@ -1619,7 +1619,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "1.1.x-dev"
+                    "dev-main": "2.0.x-dev"
                 }
             },
             "autoload": {
@@ -1656,10 +1656,10 @@
                 "slothsoft"
             ],
             "support": {
-                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/1.1.1",
+                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/2.0.0",
                 "issues": "https://github.com/Faulo/slothsoft-final-fantasy/issues"
             },
-            "time": "2026-11-08T22:13:28+00:00"
+            "time": "2026-11-21T13:49:44+00:00"
         },
         {
             "name": "slothsoft/minecraft",

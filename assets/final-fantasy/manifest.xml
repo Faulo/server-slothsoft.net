@@ -41,13 +41,13 @@
             <use-template ref="/final-fantasy/xsl/page" />
             <use-document ref="//slothsoft@final-fantasy/i/api/data" name="abilities" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
+            <link-stylesheet ref="/final-fantasy/css/bestiary" />
         </fragment>
         <fragment name="enemies">
             <use-template ref="/final-fantasy/xsl/page" />
             <use-document ref="//slothsoft@final-fantasy/i/api/data" name="enemies" />
             <link-stylesheet ref="//slothsoft@final-fantasy/i/css/default" />
             <link-stylesheet ref="/final-fantasy/css/bestiary" />
-            <link-module ref="/final-fantasy/js/bestiary" />
         </fragment>
     </fragment>
 </assets>

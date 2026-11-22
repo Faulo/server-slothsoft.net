@@ -31,13 +31,13 @@
                                         <xsl:with-param name="mask" select="number(@element-mask)" />
                                     </xsl:call-template>
                                 </td>
-                                <td class="ff-prose" style="--ff-measure: 28ch">
-                                    <ul class="ff-inline-list">
+                                <td>
+                                    <ul class="ff-row ff-ability-users" style="--ff-wrap: wrap; --ff-gap: .375em">
                                         <xsl:for-each select="key('ability-users', @id)">
                                             <xsl:sort select="translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')" />
                                             <li>
-                                                <a href="/FinalFantasy/I/Enemies/#enemy-{@id}">
-                                                    <xsl:call-template name="enemy-name" />
+                                                <a href="/FinalFantasy/I/Enemies/#enemy-{@id}" title="{@name}">
+                                                    <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}" alt="{@name}" width="48" height="48" loading="lazy" />
                                                 </a>
                                             </li>
                                         </xsl:for-each>
@@ -53,138 +53,160 @@
 
     <xsl:template name="enemies">
         <div class="ff-bestiary">
-            <p>The flee level is the earliest an enemy can run at its starting morale. <a href="/FinalFantasy/I/Spells/#spell-26">FEAR</a> can lower morale in battle.
+            <p>Escape check shows the earliest party leader level at which an enemy can flee at its starting morale. “morale” means it needs lower morale first. <a href="/FinalFantasy/I/Spells/#spell-26">FEAR</a> can lower morale in battle.
             </p>
-            <div id="ff-enemy-filter" class="ff-enemy-filter" hidden="hidden">
-                <label for="ff-enemy-search">Find an enemy</label>
-                <input id="ff-enemy-search" type="search" aria-controls="ff-enemy-grid" />
-                <output for="ff-enemy-search" id="ff-enemy-count" role="status"></output>
-            </div>
             <div id="ff-enemy-grid" class="ff-ui ff-grid ff-scroll ff-enemy-grid" style="--ff-scale: 2; --ff-background: transparent">
-                <xsl:for-each select="sf1:enemies/sf1:enemy">
+                <xsl:apply-templates select="sf1:enemies/sf1:enemy" mode="card">
                     <xsl:sort select="translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')" />
-                    <section id="enemy-{@id}" class="ff-ui ff-panel ff-enemy-card" style="--ff-scale: 2" data-enemy-name="{@name}" aria-labelledby="enemy-name-{@id}">
-                        <h2 id="enemy-name-{@id}">
-                            <xsl:call-template name="enemy-name" />
-                        </h2>
-                        <div class="ff-enemy-overview">
-                            <div class="ff-enemy-sprite">
-                                <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}" alt="" loading="lazy" />
-                            </div>
-                            <dl class="ff-enemy-stats">
-                                <dt>HP</dt>
-                                <dd>
-                                    <xsl:value-of select="@hp" />
-                                </dd>
-                                <dt>XP</dt>
-                                <dd>
-                                    <xsl:value-of select="@experience" />
-                                </dd>
-                                <dt>Gold</dt>
-                                <dd>
-                                    <xsl:value-of select="@gold" />
-                                </dd>
-                                <dt>Morale</dt>
-                                <dd>
-                                    <xsl:value-of select="@morale" />
-                                </dd>
-                            </dl>
-                        </div>
-                        <p>
-                            <strong>Flee</strong>
-                            <xsl:text> · </xsl:text>
-                            <xsl:choose>
-                                <xsl:when test="@flee-min-leader-level">Possible from leader level
-                                    <xsl:value-of select="@flee-min-leader-level" />
-                                </xsl:when>
-                                <xsl:otherwise>Requires lower morale</xsl:otherwise>
-                            </xsl:choose>
-                        </p>
-                        <details>
-                            <summary>Battle details</summary>
-                            <dl class="ff-enemy-stats">
-                                <dt>Damage</dt>
-                                <dd>
-                                    <xsl:value-of select="@damage" />
-                                </dd>
-                                <dt>Hits</dt>
-                                <dd>
-                                    <xsl:value-of select="@hits" />
-                                </dd>
-                                <dt>Accuracy</dt>
-                                <dd>
-                                    <xsl:value-of select="@hit" />
-                                </dd>
-                                <dt>Critical</dt>
-                                <dd>
-                                    <xsl:value-of select="@critical" />
-                                </dd>
-                                <dt>Defense</dt>
-                                <dd>
-                                    <xsl:value-of select="@absorb" />
-                                </dd>
-                                <dt>Evasion</dt>
-                                <dd>
-                                    <xsl:value-of select="@evade" />
-                                </dd>
-                                <dt>Magic defense</dt>
-                                <dd>
-                                    <xsl:value-of select="@magic-defense" />
-                                </dd>
-                            </dl>
-                            <div class="ff-enemy-resistance">
-                                <strong>Weak to</strong>
-                                <xsl:text> · </xsl:text>
-                                <xsl:call-template name="resistance">
-                                    <xsl:with-param name="mask" select="number(@weakness-mask)" />
-                                </xsl:call-template>
-                            </div>
-                            <div class="ff-enemy-resistance">
-                                <strong>Resists</strong>
-                                <xsl:text> · </xsl:text>
-                                <xsl:call-template name="resistance" />
-                            </div>
-                            <xsl:apply-templates select="sf1:spell-ref[1] | sf1:ability-ref[1]" mode="rotation" />
-                        </details>
-                    </section>
-                </xsl:for-each>
+                </xsl:apply-templates>
             </div>
         </div>
     </xsl:template>
 
-    <xsl:template name="enemy-name">
-        <xsl:variable name="name" select="@name" />
-        <xsl:value-of select="$name" />
-        <xsl:if test="preceding-sibling::sf1:enemy[@name = $name]">
-            <xsl:text> (</xsl:text>
-            <xsl:value-of select="count(preceding-sibling::sf1:enemy[@name = $name]) + 1" />
-            <xsl:text>)</xsl:text>
+    <xsl:template match="sf1:enemy" mode="card">
+        <fieldset id="enemy-{@id}" class="ff-ui ff-panel ff-enemy-card" style="--ff-scale: 2">
+            <legend>
+                <xsl:value-of select="@name" />
+            </legend>
+            <div class="ff-enemy-overview">
+                <table class="ff-enemy-stats" aria-label="Battle stats">
+                    <tbody>
+                        <tr>
+                            <th scope="row">HP</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@hp" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">XP</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@experience" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Gold</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@gold" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Morale</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@morale" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Damage</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@damage" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hits</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@hits" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accuracy</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@hit" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Critical</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@critical" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Defense</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@absorb" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Evasion</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@evade" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Magic defense</th>
+                            <td class="ff-number">
+                                <xsl:value-of select="@magic-defense" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Escape check</th>
+                            <td class="ff-number">
+                                <xsl:choose>
+                                    <xsl:when test="@flee-min-leader-level">
+                                        <xsl:text>level </xsl:text>
+                                        <xsl:value-of select="@flee-min-leader-level" />
+                                    </xsl:when>
+                                    <xsl:otherwise>morale</xsl:otherwise>
+                                </xsl:choose>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="ff-enemy-moves">
+                    <div class="ff-enemy-sprite">
+                        <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}" alt="" loading="lazy" />
+                    </div>
+                    <xsl:call-template name="enemy-rotation">
+                        <xsl:with-param name="heading" select="'Spells'" />
+                        <xsl:with-param name="references" select="sf1:spell-ref" />
+                    </xsl:call-template>
+                    <xsl:call-template name="enemy-rotation">
+                        <xsl:with-param name="heading" select="'Abilities'" />
+                        <xsl:with-param name="references" select="sf1:ability-ref" />
+                    </xsl:call-template>
+                </div>
+            </div>
+            <div class="ff-enemy-affinity">
+                <h2>Weak to</h2>
+                <xsl:call-template name="resistance">
+                    <xsl:with-param name="mask" select="number(@weakness-mask)" />
+                </xsl:call-template>
+            </div>
+            <div class="ff-enemy-affinity">
+                <h2>Resists</h2>
+                <xsl:call-template name="resistance" />
+            </div>
+        </fieldset>
+    </xsl:template>
+
+    <xsl:template name="enemy-rotation">
+        <xsl:param name="heading" />
+        <xsl:param name="references" />
+        <xsl:if test="$references">
+            <div class="ff-enemy-rotation">
+                <h2>
+                    <xsl:value-of select="$heading" />
+                </h2>
+                <ul class="ff-inline-list">
+                    <!-- Keep the full rotation when it contains different actions. -->
+                    <xsl:apply-templates select="$references[position() = 1 or $references/@id != $references[1]/@id]" mode="rotation-link" />
+                </ul>
+            </div>
         </xsl:if>
     </xsl:template>
 
-    <xsl:template match="sf1:spell-ref" mode="rotation">
-        <strong>Spell rotation</strong>
-        <ol>
-            <xsl:for-each select="../sf1:spell-ref">
-                <li>
-                    <a href="/FinalFantasy/I/Spells/#spell-{@id}">
-                        <xsl:value-of select="key('spells', @id)/@name" />
-                    </a>
-                </li>
-            </xsl:for-each>
-        </ol>
+    <xsl:template match="sf1:spell-ref" mode="rotation-link">
+        <li>
+            <a href="/FinalFantasy/I/Spells/#spell-{@id}">
+                <xsl:value-of select="key('spells', @id)/@name" />
+            </a>
+        </li>
     </xsl:template>
 
-    <xsl:template match="sf1:ability-ref" mode="rotation">
-        <strong>Ability rotation</strong>
-        <ol>
-            <xsl:for-each select="../sf1:ability-ref">
-                <li>
-                    <a href="/FinalFantasy/I/Abilities/#ability-{@id}">
-                        <xsl:value-of select="key('abilities', @id)/@name" />
-                    </a>
-                </li>
-            </xsl:for-each>
-        </ol>
+    <xsl:template match="sf1:ability-ref" mode="rotation-link">
+        <li>
+            <a href="/FinalFantasy/I/Abilities/#ability-{@id}">
+                <xsl:value-of select="key('abilities', @id)/@name" />
+            </a>
+        </li>
     </xsl:template>
 </xsl:stylesheet>

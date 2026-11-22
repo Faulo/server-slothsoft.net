@@ -92,10 +92,11 @@ layout composition and private ROM configuration. Its manifest
 transforms the package's catalog XML directly. The manifest's document names
 select the reference views, and the editor uses the separate `i/api/editor`
 endpoint for state and previews. The templates use the package's FF utilities
-and documented custom properties. Enemies adds a scoped stylesheet for the card
-layout. The retired `/final-fantasy/css/default` asset remains as an empty
-compatibility resource. See the package's `doc/design-system.md` for the utility
-contract. `ff-contain` bounds the outer article without theming it.
+and documented custom properties. The bestiary stylesheet handles the enemy
+cards and the ability table’s thumbnails. The retired
+`/final-fantasy/css/default` asset remains as an empty compatibility resource.
+See the package's `doc/design-system.md` for the utility contract.
+`ff-contain` bounds the outer article without theming it.
 
 The package CSS uses base sizes of 8px for text and 24px for sprite height; the
 site sets `--ff-scale: 2` on each panel for 16px text and 48px sprite height.
@@ -125,12 +126,17 @@ Borders and spacing scale with the font, and line height is 150%. The domain nam
 `http://schema.slothsoft.net/final-fantasy/i`; the schema is published at
 `farah://slothsoft@final-fantasy/schema/i/1.0`.
 
-Abilities lists all 26 enemy moves with their effects, accuracy, elements and
-links to the enemies that use them. Enemies has a name filter and 128 cards with
-sprites, stats and expandable battle details. Spells and abilities link to their
-reference rows in the order the enemy uses them, including repeated slots.
-The flee line gives the earliest party leader level at which the enemy can
-run at starting morale, or indicates it needs lower morale first.
+Abilities lists all 26 enemy moves with their effects, accuracy and elements.
+The Used by column links 48×48 sprite thumbnails to the corresponding enemy
+cards. All 128 cards show the original ROM names in their legends. The stat
+table sits on the left. The right column shows the sprite at exactly twice
+its original pixel dimensions, followed by the spell and ability lists.
+Weaknesses and resistances appear below both columns. On narrow cards, the
+sprite and its lists wrap beneath the table. Spell and ability links follow
+the original slot order, with a single link for a rotation
+whose slots all contain the same move. The Escape check row shows the earliest
+party leader level at which the enemy can flee at starting morale, or
+`morale` when its morale must be lowered first.
 
 Set `FF1_ROM_PATH` to a private readable original US ROM in the PHP runtime.
 For local development, the default is `Final Fantasy (USA).nes` in this project
@@ -165,7 +171,7 @@ native dropdown popups; those still require visual confirmation in Firefox.
 The check also supports production's XHTML output and verifies unchanged saves
 round-trip byte for byte, and equipment changes survive download and re-upload.
 The companion `tests/browser/final-fantasy-bestiary.cjs` checks the two reference
-pages, cross-links, enemy filtering and narrow-screen layout.
+pages, sprite thumbnails, cross-links and narrow-screen layout.
 
 The FF editor creates a random user ID on opening a fresh page. Its form actions
 and bookmark link retain `?user=...`; revisiting that URL loads the stored save.

@@ -2,27 +2,24 @@
     text-align: start;
 }
 
-.ff-bestiary .ff-enemy-filter {
-    margin-block-end: .75rem;
-    padding-inline: .5rem;
+.ff-ui .ff-ability-users {
+    list-style: none;
+    padding: 0;
+    margin: .25em 0;
 }
 
-.ff-bestiary .ff-enemy-filter label {
-    margin-inline-end: .5rem;
-}
-
-.ff-bestiary .ff-enemy-filter input {
-    box-sizing: border-box;
-    max-inline-size: 100%;
-    margin-block: .25rem;
-}
-
-.ff-bestiary .ff-enemy-filter output {
+.ff-ability-users a {
     display: block;
 }
 
+.ff-ui .ff-ability-users .ff-pixel-art {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
 .ff-bestiary .ff-enemy-grid {
-    --ff-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    --ff-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
     --ff-scroll-padding: .5em;
     align-items: start;
 }
@@ -32,82 +29,49 @@
     inline-size: 100%;
 }
 
-.ff-bestiary .ff-enemy-card[hidden] {
-    display: none;
-}
-
 .ff-bestiary .ff-enemy-card:target {
     outline: var(--ff-border) solid var(--ff-pale-blue);
     outline-offset: calc(2 * var(--ff-border));
 }
 
-.ff-bestiary .ff-enemy-card h2 {
-    margin: 0 0 .5em;
-    font-size: 1em;
-    overflow-wrap: anywhere;
+.ff-enemy-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .75em;
 }
 
-.ff-enemy-overview {
-    display: grid;
-    grid-template-columns: minmax(3.5rem, 1fr) minmax(0, 2fr);
-    gap: .75em;
-    align-items: center;
+.ff-enemy-card .ff-enemy-stats, .ff-enemy-moves {
+    flex: 1 1 min-content;
 }
 
 .ff-enemy-sprite {
     display: grid;
     place-items: center;
-    min-inline-size: 0;
-    block-size: 5.5rem;
     padding: .25em;
     background: var(--ff-dark-blue);
 }
 
 .ff-bestiary .ff-enemy-sprite .ff-pixel-art {
-    inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 0;
-    object-fit: contain;
+    max-width: none;
+    zoom: 2;
 }
 
-.ff-enemy-stats {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: .5em;
+.ff-enemy-stats th:not(:last-child) {
+    padding-inline-end: .5em;
+    white-space: normal;
+}
+
+.ff-enemy-stats td {
+    white-space: nowrap;
+}
+
+.ff-enemy-affinity, .ff-enemy-rotation {
+    margin-block-start: .5em;
+}
+
+.ff-enemy-card h2 {
     margin: 0;
-}
-
-.ff-enemy-stats dt {
-    overflow-wrap: anywhere;
-}
-
-.ff-enemy-stats dd {
-    margin: 0;
-    text-align: end;
-}
-
-.ff-enemy-card p {
-    margin-block: .5em;
-}
-
-.ff-enemy-card details {
-    border-block-start: var(--ff-border) solid var(--ff-frame-shade);
-    padding-block-start: .5em;
-}
-
-.ff-enemy-card summary {
-    cursor: pointer;
-}
-
-.ff-enemy-card details dl {
-    margin-block: .5em;
-}
-
-.ff-enemy-card details ol {
-    margin-block: 0 .5em;
-    padding-inline-start: 2em;
-}
-
-.ff-enemy-resistance .ff-inline-list {
-    display: inline;
+    font-size: 1em;
+    color: var(--ff-heading);
 }

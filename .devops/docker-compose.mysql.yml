@@ -1,10 +1,15 @@
 services:
   frontend:
-    environment:
-      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_password
+    configs:
+      - source: mysql_apache_v1
+        target: /etc/apache2/conf-enabled/mysql.conf
     secrets:
       - source: slothsoft_mysql_root_v1
         target: mysql_password
+
+configs:
+  mysql_apache_v1:
+    file: ./mysql.conf
 
 secrets:
   slothsoft_mysql_root_v1:

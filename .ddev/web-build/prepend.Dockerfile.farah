@@ -1,1 +1,2 @@
-FROM faulo/farah:8.2 AS farah
+ARG DDEV_PHP_VERSION
+FROM faulo/farah:${DDEV_PHP_VERSION} AS farah

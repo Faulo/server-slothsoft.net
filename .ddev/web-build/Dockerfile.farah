@@ -1,2 +1,6 @@
 COPY --from=farah /farah/ /farah/
 COPY --from=farah /etc/apache2/conf-available/custom.conf /etc/apache2/conf-enabled/farah.conf
+
+RUN a2enmod fcgid \
+    && ln -s "/usr/bin/php-cgi${DDEV_PHP_VERSION}" /usr/local/bin/php-cgi \
+    && chown "$uid:$gid" /var/lib/apache2/fcgid /var/lib/apache2/fcgid/sock

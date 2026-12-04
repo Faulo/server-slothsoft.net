@@ -2,7 +2,16 @@ name: slothsoft
 type: php
 docroot: html
 php_version: "8.2"
-webserver_type: apache-fpm
+webserver_type: generic
+web_extra_daemons:
+  - name: apache2
+    command: /usr/sbin/apache2ctl -D FOREGROUND
+    directory: /var/www/html
+web_extra_exposed_ports:
+  - name: apache2
+    container_port: 80
+    http_port: 80
+    https_port: 443
 xdebug_enabled: false
 database:
   type: mariadb
@@ -12,18 +21,20 @@ disable_upload_dirs_warning: true
 web_environment:
   - SERVER_NAME=slothsoft.ddev.site
 webimage_extra_packages:
-    - php${DDEV_PHP_VERSION}-ctype
-    - php${DDEV_PHP_VERSION}-curl
-    - php${DDEV_PHP_VERSION}-dom
-    - php${DDEV_PHP_VERSION}-fileinfo
-    - php${DDEV_PHP_VERSION}-gd
-    - php${DDEV_PHP_VERSION}-iconv
-    - php${DDEV_PHP_VERSION}-imagick
-    - php${DDEV_PHP_VERSION}-mbstring
-    - php${DDEV_PHP_VERSION}-phar
-    - php${DDEV_PHP_VERSION}-sockets
-    - php${DDEV_PHP_VERSION}-tokenizer
-    - php${DDEV_PHP_VERSION}-xmlwriter
-    - php${DDEV_PHP_VERSION}-xsl
-    - php${DDEV_PHP_VERSION}-zip
+  - libapache2-mod-fcgid
+  - php${DDEV_PHP_VERSION}-cgi
+  - php${DDEV_PHP_VERSION}-ctype
+  - php${DDEV_PHP_VERSION}-curl
+  - php${DDEV_PHP_VERSION}-dom
+  - php${DDEV_PHP_VERSION}-fileinfo
+  - php${DDEV_PHP_VERSION}-gd
+  - php${DDEV_PHP_VERSION}-iconv
+  - php${DDEV_PHP_VERSION}-imagick
+  - php${DDEV_PHP_VERSION}-mbstring
+  - php${DDEV_PHP_VERSION}-phar
+  - php${DDEV_PHP_VERSION}-sockets
+  - php${DDEV_PHP_VERSION}-tokenizer
+  - php${DDEV_PHP_VERSION}-xmlwriter
+  - php${DDEV_PHP_VERSION}-xsl
+  - php${DDEV_PHP_VERSION}-zip
 

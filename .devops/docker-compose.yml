@@ -3,9 +3,6 @@ services:
     image: faulo/farah:${PHP_VERSION}
     environment:
       SERVER_NAME: ${SERVER_NAME}
-    configs:
-      - source: apache_v1
-        target: /etc/apache2/conf-enabled/apache.conf
     volumes:
       - farah-app:/var/www
       - farah-data:/var/www/data
@@ -32,10 +29,6 @@ services:
 networks:
   zerotier:
     external: true
-
-configs:
-  apache_v1:
-    file: ./apache.conf
 
 volumes:
   farah-app:

@@ -1,0 +1,9 @@
+services:
+  frontend:
+    configs:
+      - source: apache_v1
+        target: /etc/apache2/conf-enabled/apache.conf
+
+configs:
+  apache_v1:
+    file: ./apache.conf

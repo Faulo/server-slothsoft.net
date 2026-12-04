@@ -1,13 +1,5 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="PHPUnit Host" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
-    <CommandLine>
-      <envFiles>
-        <find>$PROJECT_DIR$/.env</find>
-      </envFiles>
-      <PhpTestInterpreterSettings>
-        <option name="interpreterName" value="PHP 8.2" />
-      </PhpTestInterpreterSettings>
-    </CommandLine>
     <option name="envFilePaths">
       <list>
         <option value="$PROJECT_DIR$/.env" />

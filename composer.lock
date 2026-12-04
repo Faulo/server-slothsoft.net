@@ -1591,16 +1591,16 @@
         },
         {
             "name": "slothsoft/final-fantasy",
-            "version": "2.1.0",
+            "version": "2.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-final-fantasy.git",
-                "reference": "fb4f74e1d81c751e252a0c6adebfc65cfb8ee0ea"
+                "reference": "b0f89d2dc2dcfb460e697276f0d153de8ca368f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/fb4f74e1d81c751e252a0c6adebfc65cfb8ee0ea",
-                "reference": "fb4f74e1d81c751e252a0c6adebfc65cfb8ee0ea",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/b0f89d2dc2dcfb460e697276f0d153de8ca368f2",
+                "reference": "b0f89d2dc2dcfb460e697276f0d153de8ca368f2",
                 "shasum": ""
             },
             "require": {
@@ -1611,7 +1611,7 @@
                 "php": "^8.2",
                 "slothsoft/core": "^1.15.1",
                 "slothsoft/farah": "^1.29.7",
-                "slothsoft/savegame": "^1.6.0"
+                "slothsoft/savegame": "^1.7.0"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.3.5",
@@ -1622,7 +1622,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.1.x-dev"
+                    "dev-main": "2.2.x-dev"
                 }
             },
             "autoload": {
@@ -1659,10 +1659,10 @@
                 "slothsoft"
             ],
             "support": {
-                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/2.1.0",
+                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/2.2.1",
                 "issues": "https://github.com/Faulo/slothsoft-final-fantasy/issues"
             },
-            "time": "2026-12-04T00:23:43+00:00"
+            "time": "2026-12-04T17:44:59+00:00"
         },
         {
             "name": "slothsoft/minecraft",
@@ -1723,16 +1723,16 @@
         },
         {
             "name": "slothsoft/savegame",
-            "version": "1.6.1",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-savegame.git",
-                "reference": "16c9a60cbafc27e61ca4aef2ea95ba5d2602c9b1"
+                "reference": "b9299af663e632e5d2b23b93b0ccef3dba243c20"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-savegame/zipball/16c9a60cbafc27e61ca4aef2ea95ba5d2602c9b1",
-                "reference": "16c9a60cbafc27e61ca4aef2ea95ba5d2602c9b1",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-savegame/zipball/b9299af663e632e5d2b23b93b0ccef3dba243c20",
+                "reference": "b9299af663e632e5d2b23b93b0ccef3dba243c20",
                 "shasum": ""
             },
             "require": {
@@ -1753,7 +1753,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "1.6.x-dev"
+                    "dev-main": "1.7.x-dev"
                 }
             },
             "autoload": {
@@ -1783,10 +1783,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Faulo/slothsoft-savegame/issues",
-                "source": "https://github.com/Faulo/slothsoft-savegame/tree/1.6.1"
+                "source": "https://github.com/Faulo/slothsoft-savegame/tree/1.7.0"
             },
-            "time": "2026-11-22T14:16:29+00:00",
-            "published-time": "2026-11-22T14:24:11+00:00"
+            "time": "2026-12-04T13:59:09+00:00",
+            "published-time": "2026-12-04T14:09:05+00:00"
         },
         {
             "name": "slothsoft/sse",
@@ -2561,11 +2561,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.7",
+            "version": "2.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
-                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
                 "shasum": ""
             },
             "require": {
@@ -2621,8 +2621,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",

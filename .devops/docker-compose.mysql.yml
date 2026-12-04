@@ -1,15 +1,15 @@
 services:
   frontend:
     configs:
-      - source: mysql_apache_v1
+      - source: apache_mysql_conf_v1
         target: /etc/apache2/conf-enabled/mysql.conf
     secrets:
       - source: slothsoft_mysql_root_v1
         target: mysql_password
 
 configs:
-  mysql_apache_v1:
-    file: ./mysql.conf
+  apache_mysql_conf_v1:
+    external: true
 
 secrets:
   slothsoft_mysql_root_v1:

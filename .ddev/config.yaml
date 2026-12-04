@@ -22,4 +22,3 @@ web_environment:
   - SERVER_NAME=slothsoft.ddev.site
 webimage_extra_packages:
   - libapache2-mod-fcgid
-

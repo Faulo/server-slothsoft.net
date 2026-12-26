@@ -131,6 +131,36 @@
 
     <fragment name="pages">
         <fragment name="final-fantasy">
+            <fragment name="ii">
+                <fragment name="index">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/index" name="content" />
+                </fragment>
+                <fragment name="home">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/home" name="content" />
+                </fragment>
+                <fragment name="weapons">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/weapons" name="content" />
+                </fragment>
+                <fragment name="armor">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/armor" name="content" />
+                </fragment>
+                <fragment name="spells">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/spells" name="content" />
+                </fragment>
+                <fragment name="abilities">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/abilities" name="content" />
+                </fragment>
+                <fragment name="enemies">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/enemies" name="content" />
+                </fragment>
+            </fragment>
             <fragment name="maps">
                 <import ref="/api/default" />
                 <use-document ref="/final-fantasy/html/maps" name="content" />

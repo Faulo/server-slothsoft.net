@@ -12,6 +12,14 @@ use Slothsoft\FinalFantasy\Configuration;
 
 /** @runTestsInSeparateProcesses */
 final class PagesTest extends TestCase {
+    public function testDdevUsesThePrivateRomByDefault(): void {
+        $path = dirname(__DIR__, 2) . '/data/private/final-fantasy-i-us.nes';
+        if (getenv('IS_DDEV_PROJECT') !== 'true' || (string) getenv('FF1_ROM_PATH') !== '' || ! is_readable($path)) {
+            self::markTestSkipped('Requires the default private ROM in DDEV without an environment override.');
+        }
+        self::assertSame($path, Configuration::getRomPath('i'));
+    }
+
     /** @dataProvider pages */
     public function testPublicPage(string $path, string $expected, int $rows, int $tables): void {
         $this->requireRom();
@@ -276,8 +284,8 @@ final class PagesTest extends TestCase {
     }
     
     private function requireRom(): void {
-        $path = getenv('FF1_ROM_PATH') ?: dirname(__DIR__, 2) . '/Final Fantasy (USA).nes';
-        if (! is_file($path)) {
+        $path = Configuration::getRomPath('i');
+        if ($path === null || ! is_readable($path)) {
             self::markTestSkipped('Requires a locally supplied original US ROM.');
         }
     }

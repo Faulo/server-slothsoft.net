@@ -1,6 +1,49 @@
 slothsoft.net
 =============
 
+## Final Fantasy II (NES)
+
+`/FinalFantasy/II/NeoDemiforce/` and `/FinalFantasy/II/ChaosRush/` each have
+Weapons, Armor, Spells, Abilities and Enemies pages. The sitemap passes an
+inherited `version` parameter to the shared catalog asset. Links between
+spells, abilities and enemies stay in the selected edition.
+The site registers these names as ROM aliases and uses NeoDemiforce for
+requests that omit the alias.
+
+Weapons are grouped into separate panels by ROM weapon category. Shields
+have their own panel on the Armor page.
+Equipment labels use each edition's font and render the full ROM names.
+Their leading pictograms are private-use characters keyed by ROM tile ID.
+Both editions have two body pieces named Diamond with different stats.
+
+Abilities lists enemy-only moves. The Enemies page uses illustrated cards
+with FF II stats and elemental affinities. Each card links separately to
+the learnable spells and enemy-only moves that the enemy uses, with the
+level of each action shown next to its name.
+The Spells page uses the learned spell labels stored in the ROM.
+
+Set `FF2_NEODEMIFORCE_ROM_PATH` and `FF2_CHAOSRUSH_ROM_PATH` to private ROM
+files or ZIPs in the PHP runtime. In DDEV the site also checks `test-files/`
+for `ff2-demiforce.zip` and `ff2-chaosrush.zip`, then looks in the installed
+package's fixture directory. The web document root is `html/`.
+
+To develop both repositories together, use the ignored
+`.ddev/docker-compose.final-fantasy.local.yaml` configuration to bind mount
+the package checkout over the installed vendor directory. Restart DDEV after
+adding it. If the project uses Mutagen, exclude `/vendor/slothsoft/final-fantasy`
+from synchronization in `.ddev/mutagen/mutagen.yml`. Docker supplies that directory
+through the bind mount.
+
+```yaml
+services:
+  web:
+    volumes:
+      - type: bind
+        source: /absolute/path/to/slothsoft-final-fantasy
+        target: /var/www/html/vendor/slothsoft/final-fantasy
+        read_only: true
+```
+
 ## Final Fantasy (NES, US)
 
 The `/FinalFantasy/I/` section consumes XML and assets from the reusable
@@ -139,13 +182,11 @@ party leader level at which the enemy can flee at starting morale, or
 `morale` when its morale must be lowered first.
 
 Set `FF1_ROM_PATH` to a private readable original US ROM in the PHP runtime.
-For local development, the default is `Final Fantasy (USA).nes` in this project
-root. `src/bootstrap.php` passes this host configuration to
-`Slothsoft\FinalFantasy\Configuration::setRomPath('i', $path)`. In DDEV, the
-configured path must be inside the web container. The package itself has no
-default ROM location. ROMs and root-level saves are ignored by Git; do not put
-them in public document roots or assets. Without a readable ROM the overview
-remains accessible and reference/editor pages display an unavailable message.
+In DDEV, the site defaults to `data/private/final-fantasy-i-us.nes` when no
+explicit path is configured. Use an absolute path inside the web container
+for an override. Keep the ROM under the private data directory or elsewhere
+outside the public document root. Without a readable ROM the overview remains
+accessible and reference and editor pages display an unavailable message.
 
 Production stores the private ROM at `/var/www/data/private/final-fantasy-i-us.nes`
 in the persistent `slothsoft_farah-data` volume. Set `FF1_ROM_PATH` on the

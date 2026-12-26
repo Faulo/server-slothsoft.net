@@ -20,6 +20,16 @@
                     <page name="Enemies" ref="/pages/final-fantasy/enemies" title="Enemies" status-active="" status-public="" />
                     <xsl:apply-templates select="*[@name='ff-maps']/maps/*" mode="ff-maps" />
                 </page>
+                <page name="II" ref="/pages/final-fantasy/ii/index" title="Final Fantasy II" status-active="" status-public="">
+                    <xsl:call-template name="ff-ii-version">
+                        <xsl:with-param name="version" select="'NeoDemiforce'" />
+                        <xsl:with-param name="title" select="'Neo Demiforce'" />
+                    </xsl:call-template>
+                    <xsl:call-template name="ff-ii-version">
+                        <xsl:with-param name="version" select="'ChaosRush'" />
+                        <xsl:with-param name="title" select="'Chaos Rush'" />
+                    </xsl:call-template>
+                </page>
             </page>
             <xsl:apply-templates select="*[@name='dragon-age']" />
             <xsl:apply-templates select="*[@name='amber']" />
@@ -51,6 +61,18 @@
     <xsl:template match="group | location" mode="ff-maps">
         <page name="{@slug}" title="{@title}" ref="/pages/final-fantasy/maps" status-active="" status-public="">
             <xsl:apply-templates select="location" mode="ff-maps" />
+        </page>
+    </xsl:template>
+    <xsl:template name="ff-ii-version">
+        <xsl:param name="version" />
+        <xsl:param name="title" />
+        <page name="{$version}" title="{$title}" ref="/pages/final-fantasy/ii/home" status-active="" status-public="">
+            <sfm:param name="version" value="{$version}" />
+            <page name="Weapons" ref="/pages/final-fantasy/ii/weapons" title="Weapons" status-active="" status-public="" />
+            <page name="Armor" ref="/pages/final-fantasy/ii/armor" title="Armor" status-active="" status-public="" />
+            <page name="Spells" ref="/pages/final-fantasy/ii/spells" title="Spells" status-active="" status-public="" />
+            <page name="Abilities" ref="/pages/final-fantasy/ii/abilities" title="Abilities" status-active="" status-public="" />
+            <page name="Enemies" ref="/pages/final-fantasy/ii/enemies" title="Enemies" status-active="" status-public="" />
         </page>
     </xsl:template>
 </xsl:stylesheet>

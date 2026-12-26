@@ -57,6 +57,10 @@
     zoom: 2;
 }
 
+.ff-bestiary .ff-enemy-card[data-ff-version] .ff-enemy-sprite .ff-pixel-art {
+    max-width: 100%;
+}
+
 .ff-enemy-stats th:not(:last-child) {
     padding-inline-end: .5em;
     white-space: normal;

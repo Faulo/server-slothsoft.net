@@ -5,6 +5,40 @@
     <resource-directory name="js" type="application/javascript" />
     <resource name="maps" path="maps.xml" type="application/xml" />
     <fragment name="html">
+        <fragment name="ii">
+            <fragment name="default">
+                <use-template ref="/final-fantasy/xsl/ii" />
+                <link-stylesheet ref="//slothsoft@final-fantasy/ii/css/default" />
+            </fragment>
+            <fragment name="index">
+                <import ref="/final-fantasy/html/ii/default" />
+            </fragment>
+            <fragment name="home">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="home" />
+            </fragment>
+            <fragment name="weapons">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="weapons" />
+            </fragment>
+            <fragment name="armor">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="armor" />
+            </fragment>
+            <fragment name="spells">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="spells" />
+            </fragment>
+            <fragment name="abilities">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="abilities" />
+            </fragment>
+            <fragment name="enemies">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="enemies" />
+                <link-stylesheet ref="/final-fantasy/css/bestiary" />
+            </fragment>
+        </fragment>
         <fragment name="maps">
             <use-template ref="/final-fantasy/xsl/maps" />
             <use-document ref="/final-fantasy/maps" name="maps" />

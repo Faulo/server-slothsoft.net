@@ -7,6 +7,8 @@ $RECYCLE.BIN/
 # == Composer ==
 /vendor/
 /composer.phar
+/.ddev/docker-compose.final-fantasy.local.yaml
+/.ddev/mutagen/mutagen.yml
 
 # == phpDocumentor ==
 /docs/tmp/

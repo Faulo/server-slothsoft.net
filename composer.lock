@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a5f05027e3e38778db3ea109440b218f",
+    "content-hash": "e4ad85728e2998eb81f545133b09437e",
     "packages": [
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.8",
+            "version": "2.13.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
                 "shasum": ""
             },
             "require": {
@@ -107,7 +107,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
             },
             "funding": [
                 {
@@ -123,8 +123,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:28+00:00",
-            "published-time": "2026-12-15T23:18:08+00:00"
+            "time": "2026-12-26T16:05:29+00:00",
+            "published-time": "2026-12-26T16:06:01+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
@@ -683,16 +683,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.0",
+            "version": "2.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/22508b6c6e2c2755476053289eb98a7241717519",
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519",
                 "shasum": ""
             },
             "require": {
@@ -745,10 +745,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.15.1"
             },
-            "time": "2026-12-08T21:56:46+00:00",
-            "published-time": "2026-12-08T21:57:45+00:00"
+            "time": "2026-12-28T19:30:37+00:00",
+            "published-time": "2026-12-28T19:32:46+00:00"
         },
         {
             "name": "matthiasmullie/minify",
@@ -1659,28 +1659,28 @@
         },
         {
             "name": "slothsoft/savegame",
-            "version": "1.7.0",
+            "version": "1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-savegame.git",
-                "reference": "b9299af663e632e5d2b23b93b0ccef3dba243c20"
+                "reference": "33bbcf5fb135c16e0b51be22068259ee923ad362"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-savegame/zipball/b9299af663e632e5d2b23b93b0ccef3dba243c20",
-                "reference": "b9299af663e632e5d2b23b93b0ccef3dba243c20",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-savegame/zipball/33bbcf5fb135c16e0b51be22068259ee923ad362",
+                "reference": "33bbcf5fb135c16e0b51be22068259ee923ad362",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
                 "php-ds/php-ds": "^1.8.0",
                 "slothsoft/core": "^1.15.1",
-                "slothsoft/farah": "^1.29.7"
+                "slothsoft/farah": "^1.29.7 || ^2.0.0-RC1"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.3.5",
-                "phpunit/phpunit": "~9.6.34",
-                "slothsoft/farah-testing": "^1.3.14",
+                "phpunit/phpunit": "^10.5.67",
+                "slothsoft/farah-testing": "^2.0.0-RC1",
                 "symfony/polyfill-php83": "^1.43.0"
             },
             "suggest": {
@@ -1719,10 +1719,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Faulo/slothsoft-savegame/issues",
-                "source": "https://github.com/Faulo/slothsoft-savegame/tree/1.7.0"
+                "source": "https://github.com/Faulo/slothsoft-savegame/tree/1.7.1"
             },
-            "time": "2026-12-04T13:59:09+00:00",
-            "published-time": "2026-12-04T14:09:05+00:00"
+            "time": "2026-12-26T15:16:16+00:00",
+            "published-time": "2026-12-26T15:26:18+00:00"
         },
         {
             "name": "slothsoft/sse",

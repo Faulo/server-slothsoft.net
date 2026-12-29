@@ -20,7 +20,7 @@
         "ext-dom": "*",
         "slothsoft/chat": "^1.1.7",
         "slothsoft/core": "^1.15.1",
-        "slothsoft/farah": "^2",
+        "slothsoft/farah": "^1 | ^2",
         "slothsoft/minecraft": "^1.0.9",
         "slothsoft/final-fantasy": "^2.0.0",
         "slothsoft/sse": "^1.11.3"
@@ -34,7 +34,7 @@
     "require-dev": {
         "phpstan/phpstan": "^2.3.4",
         "phpunit/phpunit": "~9.6.34",
-        "slothsoft/farah-testing": "^2"
+        "slothsoft/farah-testing": "^1 | ^2"
     },
     "autoload-dev": {
         "classmap": [

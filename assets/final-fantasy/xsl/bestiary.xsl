@@ -36,8 +36,8 @@
                                         <xsl:for-each select="key('ability-users', @id)">
                                             <xsl:sort select="translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')" />
                                             <li>
-                                                <a href="/FinalFantasy/I/Enemies/#enemy-{@id}" title="{@name}">
-                                                    <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}" alt="{@name}" width="48" height="48" loading="lazy" />
+                                                <a href="/FinalFantasy/I/Enemies/{$ff-i-query}#enemy-{@id}" title="{@name}">
+                                                    <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}{$ff-i-query}" alt="{@name}" width="48" height="48" loading="lazy" />
                                                 </a>
                                             </li>
                                         </xsl:for-each>
@@ -53,7 +53,7 @@
 
     <xsl:template name="enemies">
         <div class="ff-bestiary">
-            <p>Escape check shows the earliest party leader level at which an enemy can flee at its starting morale. “morale” means it needs lower morale first. <a href="/FinalFantasy/I/Spells/#spell-26">FEAR</a> can lower morale in battle.
+            <p>Escape check shows the earliest party leader level at which an enemy can flee at its starting morale. “morale” means it needs lower morale first. <a href="/FinalFantasy/I/Spells/{$ff-i-query}#spell-26">FEAR</a> can lower morale in battle.
             </p>
             <div id="ff-enemy-grid" class="ff-ui ff-grid ff-scroll ff-enemy-grid" style="--ff-scale: 2; --ff-background: transparent">
                 <xsl:apply-templates select="sf1:enemies/sf1:enemy" mode="card">
@@ -153,7 +153,7 @@
                 </table>
                 <div class="ff-enemy-moves">
                     <div class="ff-enemy-sprite">
-                        <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}" alt="" loading="lazy" />
+                        <img class="ff-pixel-art" src="/slothsoft@final-fantasy/i/gfx/enemy/{@id}{$ff-i-query}" alt="" loading="lazy" />
                     </div>
                     <xsl:call-template name="enemy-rotation">
                         <xsl:with-param name="heading" select="'Spells'" />
@@ -196,7 +196,7 @@
 
     <xsl:template match="sf1:spell-ref" mode="rotation-link">
         <li>
-            <a href="/FinalFantasy/I/Spells/#spell-{@id}">
+            <a href="/FinalFantasy/I/Spells/{$ff-i-query}#spell-{@id}">
                 <xsl:value-of select="key('spells', @id)/@name" />
             </a>
         </li>
@@ -204,7 +204,7 @@
 
     <xsl:template match="sf1:ability-ref" mode="rotation-link">
         <li>
-            <a href="/FinalFantasy/I/Abilities/#ability-{@id}">
+            <a href="/FinalFantasy/I/Abilities/{$ff-i-query}#ability-{@id}">
                 <xsl:value-of select="key('abilities', @id)/@name" />
             </a>
         </li>

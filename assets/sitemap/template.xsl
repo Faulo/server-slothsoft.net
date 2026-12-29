@@ -72,6 +72,9 @@
             <page name="Armor" ref="/pages/final-fantasy/ii/armor" title="Armor" status-active="" status-public="" />
             <page name="Spells" ref="/pages/final-fantasy/ii/spells" title="Spells" status-active="" status-public="" />
             <page name="Abilities" ref="/pages/final-fantasy/ii/abilities" title="Abilities" status-active="" status-public="" />
+            <page name="Items" ref="/pages/final-fantasy/ii/items" title="Items" status-active="" status-public="" />
+            <page name="Maps" ref="/pages/final-fantasy/ii/maps" title="Maps" status-active="" status-public="" />
+            <page name="Editor" ref="/pages/final-fantasy/ii/editor" title="Save Editor" status-active="" status-public="" />
             <page name="Enemies" ref="/pages/final-fantasy/ii/enemies" title="Enemies" status-active="" status-public="" />
         </page>
     </xsl:template>

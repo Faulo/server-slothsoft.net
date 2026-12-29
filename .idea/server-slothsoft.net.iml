@@ -8,6 +8,8 @@
       <sourceFolder url="file://$MODULE_DIR$/data/ff-vendor-before-spell-effects/tests" isTestSource="true" packagePrefix="Slothsoft\FinalFantasy\" />
       <sourceFolder url="file://$MODULE_DIR$/data/ff-vendor-runtime-before-spell-effects/src" isTestSource="false" packagePrefix="Slothsoft\FinalFantasy\" />
       <sourceFolder url="file://$MODULE_DIR$/data/ff-vendor-runtime-before-spell-effects/tests" isTestSource="true" packagePrefix="Slothsoft\FinalFantasy\" />
+      <sourceFolder url="file://$MODULE_DIR$/.farah-vendor/slothsoft/cron/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/.farah-vendor/slothsoft/minecraft/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/tests" isTestSource="true" packagePrefix="Slothsoft\Server\Slothsoft\" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/composer" />
@@ -59,7 +61,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/sebastian/resource-operations" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/sebastian/type" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/sebastian/version" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/slothsoft/amber" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/slothsoft/blob" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/slothsoft/chat" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/slothsoft/core" />

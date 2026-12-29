@@ -7,11 +7,45 @@ use DOMDocument;
 use DOMXPath;
 use GuzzleHttp\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
+use Slothsoft\Farah\Module\Module;
 use Slothsoft\Farah\RequestStrategy\LookupPageStrategy;
 use Slothsoft\FinalFantasy\Configuration;
 
 /** @runTestsInSeparateProcesses */
 final class PagesTest extends TestCase {
+    public function testRomAliasFollowsReferenceAndEditorLinks(): void {
+        $this->requireRom();
+        $alias = 'US test & copy';
+        Configuration::setRomPath('i', Configuration::getRomPath('i'), $alias);
+        $query = '?version=' . rawurlencode($alias);
+        $base = '/FinalFantasy/I/';
+        $pages = [
+            'Weapons' => 'string((//h:article//h:span[@data-class]/@style)[1])',
+            'Enemies' => 'string(//h:fieldset[@id="enemy-0"]//h:img/@src)',
+            'WorldMap' => 'string(//h:article//h:img/@src)',
+            'Settlements' => 'string((//h:article//h:a/@href)[1])',
+            'SaveEditor' => 'string(//h:form[@id="ff-editor"]/@action)',
+        ];
+        foreach ($pages as $page => $expression) {
+            Module::clearAllCachedAssets();
+            $request = (new ServerRequest('GET', 'https://slothsoft.net' . $base . $page . '/' . $query))
+                ->withQueryParams(['version' => $alias]);
+            $response = (new LookupPageStrategy())->process($request);
+            self::assertSame(200, $response->getStatusCode(), $page);
+            $document = new DOMDocument();
+            self::assertTrue($document->loadXML((string) $response->getBody()), $page);
+            $xpath = new DOMXPath($document);
+            $xpath->registerNamespace('h', 'http://www.w3.org/1999/xhtml');
+            self::assertSame($alias, $xpath->evaluate('string(//h:article/@data-ff-version)'), $page);
+            self::assertStringContainsString(substr($query, 1), (string) $xpath->evaluate($expression), $page);
+            self::assertGreaterThan(0, $xpath->evaluate('count(//h:nav//h:a[@href="' . $base . 'Armor/' . $query . '"])'), $page);
+            if ($page === 'SaveEditor') {
+                self::assertStringContainsString(substr($query, 1), (string) $xpath->evaluate('string(//h:form[@id="ff-editor"]/@data-preview-url)'));
+                self::assertStringContainsString(substr($query, 1), (string) $xpath->evaluate('string(//h:a[starts-with(@aria-label, "Bookmark save")]/@href)'));
+            }
+        }
+    }
+
     public function testDdevUsesThePrivateRomByDefault(): void {
         $path = dirname(__DIR__, 2) . '/data/private/final-fantasy-i-us.nes';
         if (getenv('IS_DDEV_PROJECT') !== 'true' || (string) getenv('FF1_ROM_PATH') !== '' || ! is_readable($path)) {
@@ -234,7 +268,7 @@ final class PagesTest extends TestCase {
     }
     
     public function testMissingRomStillProvidesOverviewAndUsefulMessage(): void {
-        Configuration::setRomPath('i', '/nonexistent/final-fantasy.nes');
+        Configuration::setRomPath('i', '/nonexistent/final-fantasy.nes', Configuration::getDefaultRomVersion('i'));
         $_SERVER['REQUEST_METHOD'] = 'GET';
         $response = (new LookupPageStrategy())->process(new ServerRequest('GET', 'https://slothsoft.net/FinalFantasy/I/Weapons/'));
         self::assertSame(200, $response->getStatusCode());

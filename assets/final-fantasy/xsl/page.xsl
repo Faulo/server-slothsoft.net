@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:sf1="http://schema.slothsoft.net/final-fantasy/i" xmlns:sfm="http://schema.slothsoft.net/farah/module" xmlns:exsl="http://exslt.org/common" xmlns:lio="http://schema.slothsoft.net/xslt" exclude-result-prefixes="sf1 sfm exsl lio">
     <xsl:import href="farah://slothsoft@farah/xsl/date.functions" />
+    <xsl:include href="farah://slothsoft@slothsoft.net/final-fantasy/xsl/i-version" />
     <xsl:include href="farah://slothsoft@slothsoft.net/final-fantasy/xsl/bestiary" />
     <!-- D4-E1, retaining the unused E0 tile in the private-use area. -->
     <xsl:variable name="item-glyphs" select="'&#x1F5E1;&#x1F528;&#x1F52A;&#x1FA93;&#x1FA84;&#x1F962;&#x1F9BA;&#x26E8;&#x1FA96;&#x1F9E4;&#x1F48D;&#x1F455;&#xE0E0;&#x1F9F4;'" />
@@ -11,7 +12,7 @@
     <xsl:template match="/*">
         <xsl:variable name="catalog" select="sfm:document-info/sf1:final-fantasy" />
         <xsl:variable name="view" select="$catalog/../@name" />
-        <article class="ff-contain">
+        <article class="ff-contain" data-ff-game="i" data-ff-version="{$ff-i-version}">
             <xsl:choose>
                 <xsl:when test="($view = 'weapons' or $view = 'armor' or $view = 'spells' or $view = 'abilities') and not($catalog/sf1:unavailable)">
                     <div class="ff-ui ff-grid ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-columns: minmax(0, 1fr); --ff-gap: 1em; --ff-scroll-padding: .5em">
@@ -282,6 +283,7 @@
                     <xsl:attribute name="style">
                         <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class/</xsl:text>
                         <xsl:value-of select="@id" />
+                        <xsl:value-of select="$ff-i-query" />
                         <xsl:text>')</xsl:text>
                     </xsl:attribute>
                 </span>
@@ -308,7 +310,7 @@
     <xsl:template name="cast">
         <xsl:choose>
             <xsl:when test="@spell != 0">
-                <a href="/FinalFantasy/I/Spells/#spell-{@spell}">
+                <a href="/FinalFantasy/I/Spells/{$ff-i-query}#spell-{@spell}">
                     <xsl:value-of select="key('spells', @spell)/@name" />
                 </a>
             </xsl:when>
@@ -353,7 +355,7 @@
         <h2>About</h2>
         <p>A savegame editor for Final Fantasy I. Upload an NES battery save, make changes, then download.</p>
         <p>The bookmark URL can be used to return to the save.</p>
-        <form action="/FinalFantasy/I/SaveEditor/?user={@user}" data-preview-url="/slothsoft@final-fantasy/i/api/editor?user={@user}" method="post" enctype="multipart/form-data" id="ff-editor" class="ff-ui ff-row ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-wrap: wrap; --ff-align: start; --ff-gap: 1em; --ff-scroll-padding: .5em">
+        <form action="/FinalFantasy/I/SaveEditor/?user={@user}{$ff-i-extra-query}" data-preview-url="/slothsoft@final-fantasy/i/api/editor?user={@user}{$ff-i-extra-query}" method="post" enctype="multipart/form-data" id="ff-editor" class="ff-ui ff-row ff-scroll" style="--ff-scale: 2; --ff-background: transparent; --ff-wrap: wrap; --ff-align: start; --ff-gap: 1em; --ff-scroll-padding: .5em">
             <div class="ff-grid ff-fit" style="--ff-columns: minmax(0, 1fr); --ff-max-width: 25em">
                 <div id="ff-metadata" class="ff-panel" style="--ff-background: var(--ff-blue)">
                     <xsl:if test="sf1:editor/@modified">
@@ -363,7 +365,7 @@
                     </xsl:if>
                 </div>
                 <div id="ff-bookmark" class="ff-panel" style="--ff-background: var(--ff-blue)">
-                    <a href="/FinalFantasy/I/SaveEditor/?user={@user}" aria-label="Bookmark save {@user}">Bookmark-URL</a>
+                    <a href="/FinalFantasy/I/SaveEditor/?user={@user}{$ff-i-extra-query}" aria-label="Bookmark save {@user}">Bookmark-URL</a>
                 </div>
                 <div id="ff-commands" class="ff-panel ff-grid" style="--ff-background: var(--ff-blue); --ff-columns: minmax(0, 1fr); --ff-gap: 0">
                     <label>
@@ -413,6 +415,7 @@
                                         <xsl:attribute name="style">
                                             <xsl:text>--ff-sprite: url('/slothsoft@final-fantasy/i/gfx/class/</xsl:text>
                                             <xsl:value-of select="@class" />
+                                            <xsl:value-of select="$ff-i-query" />
                                             <xsl:text>')</xsl:text>
                                         </xsl:attribute>
                                     </span>
@@ -440,7 +443,7 @@
                                 <ul class="ff-inline-list ff-prose" data-casts="" aria-live="polite" style="--ff-measure: 25ch">
                                     <xsl:for-each select="key('spells', $spells)">
                                         <li>
-                                            <a href="/FinalFantasy/I/Spells/#spell-{@id}">
+                                            <a href="/FinalFantasy/I/Spells/{$ff-i-query}#spell-{@id}">
                                                 <xsl:value-of select="@name" />
                                             </a>
                                         </li>
@@ -501,7 +504,7 @@
                             <xsl:value-of select="key('spells', @spell)/@name" />
                         </xsl:attribute>
                         <xsl:attribute name="data-spell-url">
-                            <xsl:text>/FinalFantasy/I/Spells/#spell-</xsl:text><xsl:value-of select="@spell" />
+                            <xsl:value-of select="concat('/FinalFantasy/I/Spells/', $ff-i-query, '#spell-', @spell)" />
                         </xsl:attribute>
                     </xsl:if>
                     <xsl:if test="@id=$selected">

@@ -34,6 +34,12 @@ if ($isDdev) {
     }
 }
 
+$ff1Path = Configuration::getRomPath('i');
+if ($ff1Path !== null && is_readable($ff1Path)) {
+    Configuration::setRomPath('i', $ff1Path, 'US');
+    Configuration::setDefaultRomVersion('US', title: 'i');
+}
+
 Configuration::setDefaultRomVersion('NeoDemiforce');
 foreach ([
     'NeoDemiforce' => ['FF2_NEODEMIFORCE_ROM_PATH', 'ff2-demiforce.zip'],

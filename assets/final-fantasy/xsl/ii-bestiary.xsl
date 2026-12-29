@@ -41,6 +41,19 @@
                         <tr><th scope="row">Defense</th><td class="ff-number"><xsl:value-of select="@defense" /></td></tr>
                         <tr><th scope="row">Evasion</th><td class="ff-number"><xsl:value-of select="concat(@evade-level, '×', @evade, '%')" /></td></tr>
                         <tr><th scope="row">Magic evasion</th><td class="ff-number"><xsl:value-of select="concat(@magic-evade-level, '×', @magic-evade, '%')" /></td></tr>
+                        <tr><th scope="row">Base fear</th><td class="ff-number"><xsl:value-of select="concat(@base-fear, '%')" /></td></tr>
+                        <tr><th scope="row">Average drop value</th><td class="ff-number"><xsl:value-of select="@average-drop-value" /> gil</td></tr>
+                        <xsl:if test="@on-hit">
+                            <tr><th scope="row">On hit</th><td><xsl:call-template name="on-hit"><xsl:with-param name="row" select="." /></xsl:call-template></td></tr>
+                        </xsl:if>
+                        <xsl:if test="@family-mask &gt; 0">
+                            <tr><th scope="row">Family</th><td>
+                                <xsl:call-template name="mask-labels">
+                                    <xsl:with-param name="mask" select="@family-mask" />
+                                    <xsl:with-param name="labels" select="exsl:node-set($monster-families)/families/family" />
+                                </xsl:call-template>
+                            </td></tr>
+                        </xsl:if>
                     </tbody>
                 </table>
                 <div class="ff-enemy-moves">

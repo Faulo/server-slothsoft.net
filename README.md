@@ -187,6 +187,9 @@ explicit path is configured. Use an absolute path inside the web container
 for an override. Keep the ROM under the private data directory or elsewhere
 outside the public document root. Without a readable ROM the overview remains
 accessible and reference and editor pages display an unavailable message.
+The site registers that path as the `US` alias. Existing page URLs use it by
+default. Adding `?version=US` selects it explicitly and keeps the alias in
+navigation, graphics requests, and editor form URLs.
 
 Production stores the private ROM at `/var/www/data/private/final-fantasy-i-us.nes`
 in the persistent `slothsoft_farah-data` volume. Set `FF1_ROM_PATH` on the

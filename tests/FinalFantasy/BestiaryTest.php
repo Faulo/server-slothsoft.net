@@ -53,7 +53,7 @@ final class BestiaryTest extends TestCase {
     }
     
     public function testNewReferencePagesShowUnavailableStatusWithoutRom(): void {
-        Configuration::setRomPath('i', null);
+        Configuration::setRomPath('i', null, Configuration::getDefaultRomVersion('i'));
         foreach (['Abilities', 'Enemies'] as $page) {
             $xpath = $this->loadPage($page);
             self::assertSame('Game data is currently unavailable.', $xpath->evaluate('normalize-space(//h:article/h:p[@role="status"])'));

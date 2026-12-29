@@ -29,6 +29,20 @@
                 <import ref="/final-fantasy/html/ii/default" />
                 <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="spells" />
             </fragment>
+            <fragment name="items">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="items" />
+            </fragment>
+            <fragment name="maps">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/maps" name="maps" />
+                <link-stylesheet ref="/final-fantasy/css/ii-maps" />
+            </fragment>
+            <fragment name="editor">
+                <import ref="/final-fantasy/html/ii/default" />
+                <use-document ref="//slothsoft@final-fantasy/ii/api/editor" name="editor" />
+                <link-stylesheet ref="/final-fantasy/css/ii-editor" />
+            </fragment>
             <fragment name="abilities">
                 <import ref="/final-fantasy/html/ii/default" />
                 <use-document ref="//slothsoft@final-fantasy/ii/api/data" name="abilities" />

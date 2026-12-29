@@ -2,6 +2,7 @@
 <xsl:stylesheet version="1.0" xmlns="http://schema.slothsoft.net/farah/sitemap" xmlns:sfm="http://schema.slothsoft.net/farah/module" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
     <xsl:template match="/*">
         <sitemap version="1.0">
+            <page name="Ambermoon" ref="pages/ambermoon/description" status-active="" status-public=""/>
             <xsl:apply-templates select="*[@name='index']/*" />
         </sitemap>
     </xsl:template>

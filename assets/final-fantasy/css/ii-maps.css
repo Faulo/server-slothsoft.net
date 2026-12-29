@@ -1,0 +1,31 @@
+.ff-ii-atlas {
+    position: relative;
+    display: block;
+    width: min(100%, 64rem);
+    margin: 1rem 0;
+}
+
+.ff-ii-atlas img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.ff-ii-atlas-marker {
+    position: absolute;
+    width: .75rem;
+    height: .75rem;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #193653;
+}
+
+.ff-ii-atlas-marker:hover,
+.ff-ii-atlas-marker:focus,
+.ff-ii-atlas-marker:target {
+    background: #f5bc4a;
+    outline: 2px solid #193653;
+    z-index: 1;
+}

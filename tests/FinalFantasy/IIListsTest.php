@@ -23,11 +23,16 @@ final class IIListsTest extends TestCase {
             self::assertSame($base, $redirect->getHeaderLine('location'));
             $home = $this->loadPage($base);
             self::assertSame(1.0, $home->evaluate('count(//h:article//h:a[@href="' . $base . 'Spells/"])'));
-            foreach (['Weapons' => 'weapon-', 'Armor' => 'piece-', 'Spells' => 'spell-', 'Abilities' => 'ability-'] as $page => $prefix) {
+            foreach (['Weapons' => 'weapon-', 'Armor' => 'piece-', 'Spells' => 'spell-', 'Abilities' => 'ability-', 'Items' => 'item-'] as $page => $prefix) {
                 $xpath = $this->loadPage($base . $page . '/');
                 $rows = '//h:fieldset[@data-ff-version="' . $edition . '"]//h:tr[starts-with(@id, "' . $prefix . '")]';
                 self::assertGreaterThan(0, $xpath->evaluate("count($rows)"));
             }
+            $items = $this->loadPage($base . 'Items/');
+            self::assertSame(31.0, $items->evaluate('count(//h:fieldset[h:legend = "Consumables"]//h:tbody/h:tr)'));
+            self::assertSame(14.0, $items->evaluate('count(//h:fieldset[h:legend = "Key Items"]//h:tbody/h:tr)'));
+            self::assertStringContainsString('Break roll: 20 or less', (string) $items->evaluate('normalize-space(//h:tr[@id="item-28"])'));
+            self::assertStringContainsString('outdoors', (string) $items->evaluate('normalize-space(//h:tr[@id="item-27"])'));
             $spells = $this->loadPage($base . 'Spells/');
             self::assertSame($spell, $spells->evaluate('normalize-space(//h:tr[@id="spell-2"]/h:th)'));
             self::assertSame(40.0, $spells->evaluate('count(//h:tr[starts-with(@id, "spell-")])'));
@@ -50,6 +55,8 @@ final class IIListsTest extends TestCase {
             self::assertSame($lightArmorIcon . 'Diamond', $armor->evaluate('normalize-space(' . $body . '[h:td[2] = "43"][h:td[3] = "5"][contains(h:th, "Diamond")]/h:th)'));
             self::assertSame(0.0, $armor->evaluate('count(//h:article//h:img)'));
             self::assertSame(1.0, $armor->evaluate('count(' . $body . '[contains(h:th, "Clothes")][h:td[1] = "10"][h:td[2] = "1"][h:td[3] = "5"][h:td[4] = "0"][h:td[5] = "2"])'));
+            self::assertStringContainsString('agility +10', (string) $armor->evaluate('normalize-space(//h:tr[@id="piece-120"])'));
+            self::assertStringContainsString('Castle Fynn B1 (29, 18)', (string) $armor->evaluate('normalize-space(//h:tr[@id="piece-122"])'));
             $abilities = $this->loadPage($base . 'Abilities/');
             self::assertSame(28.0, $abilities->evaluate('count(//h:tr[starts-with(@id, "ability-")])'));
             self::assertSame(0.0, $abilities->evaluate('count(//h:tr[@id="ability-89"])'));

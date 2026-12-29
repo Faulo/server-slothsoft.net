@@ -23,7 +23,6 @@
         </directory>
         <directory use="document" name="amber">
             <resource use="template" name="template" type="application/xslt+xml" />
-            <use-document ref="//slothsoft@amber/games/index" name="index" />
         </directory>
         <directory use="document" name="tales">
             <resource use="template" name="template" type="application/xslt+xml" />
@@ -151,6 +150,18 @@
                 <fragment name="spells">
                     <import ref="/api/default" />
                     <use-document ref="/final-fantasy/html/ii/spells" name="content" />
+                </fragment>
+                <fragment name="items">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/items" name="content" />
+                </fragment>
+                <fragment name="maps">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/maps" name="content" />
+                </fragment>
+                <fragment name="editor">
+                    <import ref="/api/default" />
+                    <use-document ref="/final-fantasy/html/ii/editor" name="content" />
                 </fragment>
                 <fragment name="abilities">
                     <import ref="/api/default" />

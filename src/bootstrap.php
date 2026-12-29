@@ -46,6 +46,9 @@ foreach ([
     'ChaosRush' => ['FF2_CHAOSRUSH_ROM_PATH', 'ff2-chaosrush.zip'],
 ] as $version => [$variable, $fixture]) {
     $path = getenv($variable);
+    if ($path === false && !$isDdev) {
+        $path = $root . '/data/private/' . $fixture;
+    }
     if ($path === false && $isDdev) {
         $local = "$root/test-files/$fixture";
         $path = is_file($local) ? $local : "$root/vendor/slothsoft/final-fantasy/test-files/$fixture";

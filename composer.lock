@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e4ad85728e2998eb81f545133b09437e",
+    "content-hash": "f737b642731615eea80ab5ff4356478f",
     "packages": [
         {
             "name": "guzzlehttp/psr7",
@@ -1527,16 +1527,16 @@
         },
         {
             "name": "slothsoft/final-fantasy",
-            "version": "2.2.1",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-final-fantasy.git",
-                "reference": "b0f89d2dc2dcfb460e697276f0d153de8ca368f2"
+                "reference": "50cdf9f9a08f500adef2fc4860a45feea3bce287"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/b0f89d2dc2dcfb460e697276f0d153de8ca368f2",
-                "reference": "b0f89d2dc2dcfb460e697276f0d153de8ca368f2",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/50cdf9f9a08f500adef2fc4860a45feea3bce287",
+                "reference": "50cdf9f9a08f500adef2fc4860a45feea3bce287",
                 "shasum": ""
             },
             "require": {
@@ -1546,15 +1546,16 @@
                 "ext-zlib": "*",
                 "php": "^8.2",
                 "slothsoft/core": "^1.15.1",
-                "slothsoft/farah": "^1.29.7",
+                "slothsoft/farah": "^1.29.7 || ^2.0.0-RC1",
                 "slothsoft/savegame": "^1.7.0"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.3.5",
-                "phpunit/phpunit": "~9.6.34",
-                "slothsoft/farah-testing": "^1.3.14",
+                "phpunit/phpunit": "~9.6.34 || ^10.5.67",
+                "slothsoft/farah-testing": "^1.3.14 || ^2.0.0-RC1",
                 "symfony/polyfill-php83": "^1.43.0"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1562,21 +1563,14 @@
                 }
             },
             "autoload": {
-                "psr-4": {
-                    "Slothsoft\\FinalFantasy\\": "src"
-                },
                 "files": [
                     "src/bootstrap.php"
-                ]
-            },
-            "autoload-dev": {
+                ],
                 "psr-4": {
-                    "Slothsoft\\FinalFantasy\\": "tests"
-                },
-                "files": [
-                    "tests/bootstrap.php"
-                ]
+                    "Slothsoft\\FinalFantasy\\": "src"
+                }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1595,10 +1589,11 @@
                 "slothsoft"
             ],
             "support": {
-                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/2.2.1",
-                "issues": "https://github.com/Faulo/slothsoft-final-fantasy/issues"
+                "issues": "https://github.com/Faulo/slothsoft-final-fantasy/issues",
+                "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/main"
             },
-            "time": "2026-12-04T17:44:59+00:00"
+            "time": "2026-12-26T16:36:00+00:00",
+            "published-time": "2026-12-26T16:36:31+00:00"
         },
         {
             "name": "slothsoft/minecraft",
@@ -5737,7 +5732,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "slothsoft/final-fantasy": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

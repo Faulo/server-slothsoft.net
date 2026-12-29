@@ -286,14 +286,18 @@ final class PagesTest extends TestCase {
         $armor = array_filter($rom->getArmor(), static fn(array $item): bool => $item['spell'] > 0);
         $weapon = reset($weapons);
         $item = reset($armor);
-        $save = new \Slothsoft\FinalFantasy\I\Save($this->source());
-        $contents = $save->withEquipment([0 => [
-            'weapons' => [0 => ['id' => $weapon['id']], 1 => ['id' => $weapon['id']]],
-            'armor' => [0 => ['id' => $item['id']]]
-        ]], $rom);
-        $repository = new \Slothsoft\FinalFantasy\I\SaveRepository(\Slothsoft\Core\ServerEnvironment::getDataDirectory() . '/slothsoft/final-fantasy/i/users');
-        $user = \Slothsoft\FinalFantasy\I\SaveRepository::userId('');
-        $repository->store($user, $contents);
+        $equipment = $this->emptyEquipment();
+        $equipment[0]['weapons'][0]['id'] = (string) $weapon['id'];
+        $equipment[0]['weapons'][1]['id'] = (string) $weapon['id'];
+        $equipment[0]['armor'][0]['id'] = (string) $item['id'];
+        // Store the equipped save through the editor form, which keeps a download for a new user.
+        $user = bin2hex(random_bytes(16));
+        $_GET = ['user' => $user];
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = ['ff-action' => 'download', 'ff-source' => base64_encode($this->source()), 'equipment' => $equipment];
+        $download = (new LookupPageStrategy())->process((new ServerRequest('POST', 'https://slothsoft.net/FinalFantasy/I/SaveEditor/?user=' . $user))->withParsedBody($_POST));
+        self::assertSame(200, $download->getStatusCode());
+        $_POST = [];
         $_SERVER['REQUEST_METHOD'] = 'GET';
         $_GET = ['user' => $user];
         $response = (new LookupPageStrategy())->process(new ServerRequest('GET', 'https://slothsoft.net/FinalFantasy/I/SaveEditor/?user=' . $user));

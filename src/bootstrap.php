@@ -42,11 +42,11 @@ if ($ff1Path !== null && is_readable($ff1Path)) {
 
 Configuration::setDefaultRomVersion('NeoDemiforce');
 foreach ([
-    'NeoDemiforce' => ['FF2_NEODEMIFORCE_ROM_PATH', 'ff2-demiforce.zip'],
-    'ChaosRush' => ['FF2_CHAOSRUSH_ROM_PATH', 'ff2-chaosrush.zip'],
-] as $version => [$variable, $fixture]) {
+             'NeoDemiforce' => ['FF2_NEODEMIFORCE_ROM_PATH', 'ff2-demiforce.zip'],
+             'ChaosRush' => ['FF2_CHAOSRUSH_ROM_PATH', 'ff2-chaosrush.zip'],
+         ] as $version => [$variable, $fixture]) {
     $path = getenv($variable);
-    if ($path === false && !$isDdev) {
+    if ($path === false && is_file($root . '/data/private/' . $fixture)) {
         $path = $root . '/data/private/' . $fixture;
     }
     if ($path === false && $isDdev) {

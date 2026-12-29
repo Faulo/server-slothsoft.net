@@ -19,7 +19,6 @@
 
         <directory use="document" name="minecraft">
             <resource use="template" name="template" type="application/xslt+xml" />
-            <use-document ref="//slothsoft@minecraft/data/sites.log" name="sites.log" />
         </directory>
         <directory use="document" name="amber">
             <resource use="template" name="template" type="application/xslt+xml" />
@@ -266,10 +265,6 @@
                 <import ref="/api/default" />
                 <use-document ref="/static/umbau" name="content" />
                 <!-- <fragment name="content"> <import ref="//slothsoft@minecraft/html/home" /> <use-document ref="/shoutboxes/minecraft" name="chat-short" /> </fragment> -->
-            </fragment>
-            <fragment name="log">
-                <import ref="/api/default" />
-                <use-document ref="//minecraft/log-wrapper" name="content" />
             </fragment>
         </fragment>
 
@@ -551,7 +546,6 @@
     </fragment>
     <fragment name="backend-colors">
         <import ref="/api/default" />
-        <use-document ref="//minecraft/status" name="status" />
         <fragment name="content" use="document">
             <use-template ref="/xsl/backend.colors" />
             <link-script ref="/js/CSS" />

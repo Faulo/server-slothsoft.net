@@ -7,10 +7,12 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Farah\RequestStrategy\LookupPageStrategy;
 
-/** @runTestsInSeparateProcesses */
+#[RunTestsInSeparateProcesses]
 final class MapsTest extends TestCase {
     public function testCatalogCoversEveryOriginalMapExactlyOnce(): void {
         $document = new DOMDocument();
@@ -26,9 +28,9 @@ final class MapsTest extends TestCase {
     }
     
     /**
-     * @dataProvider pages
      * @param list<string> $maps
      */
+    #[DataProvider('pages')]
     public function testMapPage(string $path, string $title, array $maps, int $links): void {
         $response = (new LookupPageStrategy())->process(new ServerRequest('GET', 'https://slothsoft.net' . $path));
         self::assertSame(200, $response->getStatusCode(), $path);
@@ -54,7 +56,7 @@ final class MapsTest extends TestCase {
     }
     
     /** @return iterable<string, array{string, string, list<string>, int}> */
-    public function pages(): iterable {
+    public static function pages(): iterable {
         $document = new DOMDocument();
         $document->load(dirname(__DIR__, 2) . '/assets/final-fantasy/maps.xml');
         $xpath = new DOMXPath($document);

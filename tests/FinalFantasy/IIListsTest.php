@@ -6,11 +6,12 @@ namespace Slothsoft\Server\Slothsoft\FinalFantasy;
 use DOMDocument;
 use DOMXPath;
 use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Farah\RequestStrategy\LookupPageStrategy;
 use Slothsoft\FinalFantasy\Configuration;
 
-/** @runTestsInSeparateProcesses */
+#[RunTestsInSeparateProcesses]
 final class IIListsTest extends TestCase {
     public function testVersionPagesInheritTheirOwnRomSelection(): void {
         foreach (['NeoDemiforce' => 'BOLT', 'ChaosRush' => "T\u{E0E6}\u{E0E7}\u{E0E8}"] as $edition => $spell) {

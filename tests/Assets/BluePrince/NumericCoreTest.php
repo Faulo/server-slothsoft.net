@@ -1,7 +1,9 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Server\Slothsoft\Assets\BluePrince;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Constraint\IsEqual;
 use Slothsoft\Server\Slothsoft\Assets\BluePrince\NumericCore;
@@ -17,10 +19,7 @@ final class NumericCoreTest extends TestCase {
         $this->assertTrue(class_exists(NumericCore::class), "Failed to load class 'Slothsoft\Server\Slothsoft\Assets\BluePrince\NumericCore'!");
     }
     
-    /**
-     *
-     * @dataProvider coreProvider
-     */
+    #[DataProvider('coreProvider')]
     public function test_getCore(int $a, int $b, int $c, int $d, int $expected): void {
         $sut = new NumericCore($a, $b, $c, $d);
         
@@ -29,7 +28,7 @@ final class NumericCoreTest extends TestCase {
         $this->assertThat($actual, new IsEqual($expected));
     }
     
-    public function coreProvider(): iterable {
+    public static function coreProvider(): iterable {
         yield 'MCCXIII' => [
             1000,
             200,
@@ -55,27 +54,21 @@ final class NumericCoreTest extends TestCase {
         ];
     }
     
-    /**
-     *
-     * @dataProvider letterProvider
-     */
+    #[DataProvider('letterProvider')]
     public function test_toLetter(int $number, string $letter): void {
         $actual = NumericCore::toLetter($number);
         
         $this->assertThat($actual, new IsEqual($letter));
     }
     
-    /**
-     *
-     * @dataProvider letterProvider
-     */
+    #[DataProvider('letterProvider')]
     public function test_fromLetter(int $number, string $letter): void {
         $actual = NumericCore::fromLetter($letter);
         
         $this->assertThat($actual, new IsEqual($number));
     }
     
-    public function letterProvider(): iterable {
+    public static function letterProvider(): iterable {
         yield 'A' => [
             1,
             'A'
@@ -92,17 +85,14 @@ final class NumericCoreTest extends TestCase {
         ];
     }
     
-    /**
-     *
-     * @dataProvider wordProvider
-     */
+    #[DataProvider('wordProvider')]
     public function test_fromWord(string $word, int $expected): void {
         $actual = NumericCore::fromWord($word)->getCore();
         
         $this->assertThat($actual, new IsEqual($expected));
     }
     
-    public function wordProvider(): iterable {
+    public static function wordProvider(): iterable {
         yield 'pigs' => [
             'pigs',
             19

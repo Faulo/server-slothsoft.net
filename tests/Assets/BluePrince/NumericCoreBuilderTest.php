@@ -1,7 +1,9 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Server\Slothsoft\Assets\BluePrince;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Core\DOMHelper;
 use Slothsoft\Farah\Kernel;
@@ -22,12 +24,9 @@ final class NumericCoreBuilderTest extends TestCase {
         $this->assertTrue(class_exists(NumericCoreBuilder::class), "Failed to load class 'Slothsoft\Server\Slothsoft\Assets\BluePrince\NumericCoreBuilder'!");
     }
     
-    /**
-     *
-     * @dataProvider coreProvider
-     */
+    #[DataProvider('coreProvider')]
     public function test_core(array $args, string $expected): void {
-        $url = FarahUrl::createFromReference('/blueprince/api/core', Kernel::getCurrentSitemap()->createUrl());
+        $url = FarahUrl::createFromReference('/blueprince/api/core', Kernel::getCurrentSitemap());
         $url = $url->withAdditionalQueryArguments(FarahUrlArguments::createFromValueList($args));
         
         $document = DOMHelper::loadDocument((string) $url);
@@ -38,7 +37,7 @@ final class NumericCoreBuilderTest extends TestCase {
         $this->assertThat($document, new DOMNodeEqualTo($expectedDocument));
     }
     
-    public function coreProvider(): iterable {
+    public static function coreProvider(): iterable {
         yield 'nothing' => [
             [],
             '<core><input>0</input><input>0</input><input>0</input><input>0</input><word></word><result>0</result></core>'

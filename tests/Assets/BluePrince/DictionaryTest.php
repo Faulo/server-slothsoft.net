@@ -1,8 +1,10 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Server\Slothsoft\Assets\BluePrince;
 
 use Ds\Set;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Constraint\IsEqual;
 use Slothsoft\Server\Slothsoft\Assets\BluePrince\Dictionary;
@@ -18,10 +20,7 @@ final class DictionaryTest extends TestCase {
         $this->assertTrue(class_exists(Dictionary::class), "Failed to load class 'Slothsoft\Server\Slothsoft\Assets\BluePrince\Dictionary'!");
     }
     
-    /**
-     *
-     * @dataProvider dictionaryProvider
-     */
+    #[DataProvider('dictionaryProvider')]
     public function test_dictionary(array $words, array $letters, array $expected): void {
         $sut = new Dictionary(new Set($words));
         
@@ -30,7 +29,7 @@ final class DictionaryTest extends TestCase {
         $this->assertThat(iterator_to_array($actual), new IsEqual($expected));
     }
     
-    public function dictionaryProvider(): iterable {
+    public static function dictionaryProvider(): iterable {
         yield 'letters' => [
             [
                 'a'

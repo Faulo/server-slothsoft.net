@@ -1,7 +1,9 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Server\Slothsoft\Assets\BluePrince;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Core\DOMHelper;
 use Slothsoft\Farah\Kernel;
@@ -22,12 +24,9 @@ final class DictionaryBuilderTest extends TestCase {
         $this->assertTrue(class_exists(DictionaryBuilder::class), "Failed to load class 'Slothsoft\Server\Slothsoft\Assets\BluePrince\DictionaryBuilder'!");
     }
     
-    /**
-     *
-     * @dataProvider dictionaryProvider
-     */
+    #[DataProvider('dictionaryProvider')]
     public function test_dictionary(array $input, array $expected): void {
-        $url = FarahUrl::createFromReference('/blueprince/api/dictionary', Kernel::getCurrentSitemap()->createUrl());
+        $url = FarahUrl::createFromReference('/blueprince/api/dictionary', Kernel::getCurrentSitemap());
         $url = $url->withAdditionalQueryArguments(FarahUrlArguments::createFromValueList([
             'letters' => $input
         ]));
@@ -41,10 +40,10 @@ final class DictionaryBuilderTest extends TestCase {
             $node->textContent = $text;
             $rootNode->appendChild($node);
         }
-        for ($i = count($input); $i < DictionaryBuilder::MAX_COUNT; $i ++) {
+        for ($i = count($input); $i < DictionaryBuilder::MAX_COUNT; $i++) {
             $rootNode->appendChild($expectedDocument->createElement('input'));
         }
-        for ($i = 0; $i < strlen($input[0]); $i ++) {
+        for ($i = 0; $i < strlen($input[0]); $i++) {
             $node = $expectedDocument->createElement('initial');
             $node->textContent = $input[0][$i];
             $rootNode->appendChild($node);
@@ -59,7 +58,7 @@ final class DictionaryBuilderTest extends TestCase {
         $this->assertThat($document, new DOMNodeEqualTo($expectedDocument));
     }
     
-    public function dictionaryProvider(): iterable {
+    public static function dictionaryProvider(): iterable {
         yield 'one letter' => [
             [
                 'a'

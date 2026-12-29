@@ -1,9 +1,11 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Server\Slothsoft\Assets\BluePrince;
 
-use Slothsoft\Core\IO\Writable\Delegates\DOMWriterFromElementDelegate;
+use Slothsoft\Core\IO\Writable\Delegates\DOMWriterFromDocumentDelegate;
 use Slothsoft\Farah\FarahUrl\FarahUrlArguments;
+use Slothsoft\Farah\Module\Asset\AssetArgumentsInterface;
 use Slothsoft\Farah\Module\Asset\AssetInterface;
 use Slothsoft\Farah\Module\Asset\ExecutableBuilderStrategy\ExecutableBuilderStrategyInterface;
 use Slothsoft\Farah\Module\Executable\ExecutableStrategies;
@@ -15,7 +17,9 @@ final class NumericCoreBuilder implements ExecutableBuilderStrategyInterface {
     
     private const MAX_COUNT = 4;
     
-    public function buildExecutableStrategies(AssetInterface $context, FarahUrlArguments $args): ExecutableStrategies {
+    public function buildExecutableStrategies(AssetInterface $context, FarahUrlArguments $args, AssetArgumentsInterface $typedArgs): ExecutableStrategies {
+        $documentUrl = (string) $context->createRealUrl($args);
+        
         $delegate = function (DOMDocument $document) use ($args): DOMElement {
             $rootNode = $document->createElement('core');
             
@@ -40,7 +44,12 @@ final class NumericCoreBuilder implements ExecutableBuilderStrategyInterface {
             return $rootNode;
         };
         
-        return new ExecutableStrategies(new DOMWriterResultBuilder(new DOMWriterFromElementDelegate($delegate), 'dictionary.xml'));
+        return new ExecutableStrategies(new DOMWriterResultBuilder(new DOMWriterFromDocumentDelegate(static function () use ($documentUrl, $delegate): DOMDocument {
+            $document = new DOMDocument();
+            $document->documentURI = $documentUrl;
+            $document->appendChild($delegate($document));
+            return $document;
+        }), 'dictionary.xml'));
     }
 }
 

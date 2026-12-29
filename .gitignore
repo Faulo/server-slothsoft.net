@@ -15,6 +15,7 @@ $RECYCLE.BIN/
 
 # == PHPUnit ==
 /.phpunit.result.cache
+/.phpunit.cache/
 
 # == Farah ==
 /data/

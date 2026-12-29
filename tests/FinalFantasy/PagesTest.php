@@ -6,12 +6,15 @@ namespace Slothsoft\Server\Slothsoft\FinalFantasy;
 use DOMDocument;
 use DOMXPath;
 use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Farah\Module\Module;
 use Slothsoft\Farah\RequestStrategy\LookupPageStrategy;
 use Slothsoft\FinalFantasy\Configuration;
 
-/** @runTestsInSeparateProcesses */
+#[RunTestsInSeparateProcesses]
 final class PagesTest extends TestCase {
     public function testRomAliasFollowsReferenceAndEditorLinks(): void {
         $this->requireRom();
@@ -45,7 +48,7 @@ final class PagesTest extends TestCase {
             }
         }
     }
-
+    
     public function testDdevUsesThePrivateRomByDefault(): void {
         $path = dirname(__DIR__, 2) . '/data/private/final-fantasy-i-us.nes';
         if (getenv('IS_DDEV_PROJECT') !== 'true' || (string) getenv('FF1_ROM_PATH') !== '' || ! is_readable($path)) {
@@ -53,8 +56,8 @@ final class PagesTest extends TestCase {
         }
         self::assertSame($path, Configuration::getRomPath('i'));
     }
-
-    /** @dataProvider pages */
+    
+    #[DataProvider('pages')]
     public function testPublicPage(string $path, string $expected, int $rows, int $tables): void {
         $this->requireRom();
         $_SERVER['REQUEST_METHOD'] = 'GET';
@@ -174,7 +177,7 @@ final class PagesTest extends TestCase {
         return $action;
     }
     
-    /** @depends testNewGameProvidesPersistentUrl */
+    #[Depends('testNewGameProvidesPersistentUrl')]
     public function testSaveNewGameWithoutUploading(string $action): string {
         parse_str(parse_url($action, PHP_URL_QUERY), $_GET);
         $_SERVER['REQUEST_METHOD'] = 'POST';
@@ -187,7 +190,7 @@ final class PagesTest extends TestCase {
         return $action;
     }
     
-    /** @depends testSaveNewGameWithoutUploading */
+    #[Depends('testSaveNewGameWithoutUploading')]
     public function testReopenSavedNewGame(string $action): string {
         parse_str(parse_url($action, PHP_URL_QUERY), $_GET);
         $_SERVER['REQUEST_METHOD'] = 'GET';
@@ -201,7 +204,7 @@ final class PagesTest extends TestCase {
         return $action;
     }
     
-    /** @depends testReopenSavedNewGame */
+    #[Depends('testReopenSavedNewGame')]
     public function testDownloadSavedNewGame(string $action): void {
         parse_str(parse_url($action, PHP_URL_QUERY), $_GET);
         $_SERVER['REQUEST_METHOD'] = 'POST';
@@ -213,7 +216,7 @@ final class PagesTest extends TestCase {
         self::assertSame(1, $save->getCharacters()[0]['weapons'][0]['id']);
     }
     
-    public function pages(): array {
+    public static function pages(): array {
         return [
             ['/FinalFantasy/', 'savegame editor', 0, 0],
             ['/FinalFantasy/I/SaveEditor/', 'NES battery save', 0, 0],

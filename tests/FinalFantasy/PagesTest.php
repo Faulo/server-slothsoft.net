@@ -49,10 +49,10 @@ final class PagesTest extends TestCase {
         }
     }
     
-    public function testDdevUsesThePrivateRomByDefault(): void {
+    public function testUsesThePrivateRom(): void {
         $path = dirname(__DIR__, 2) . '/data/private/final-fantasy-i-us.nes';
-        if (getenv('IS_DDEV_PROJECT') !== 'true' || (string) getenv('FF1_ROM_PATH') !== '' || ! is_readable($path)) {
-            self::markTestSkipped('Requires the default private ROM in DDEV without an environment override.');
+        if (! is_readable($path)) {
+            self::markTestSkipped('Requires the private ROM in data/private.');
         }
         self::assertSame($path, Configuration::getRomPath('i'));
     }

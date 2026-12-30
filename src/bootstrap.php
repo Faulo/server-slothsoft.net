@@ -17,44 +17,23 @@ ServerEnvironment::setDataDirectory($root . DIRECTORY_SEPARATOR . 'data');
 
 Module::registerWithXmlManifestAndDefaultAssets('slothsoft@slothsoft.net', $root . DIRECTORY_SEPARATOR . 'assets');
 
-$isDdev = getenv('IS_DDEV_PROJECT') === 'true';
-if ($isDdev) {
-    $ff1Path = Configuration::getRomPath('i') ?? 'data/private/final-fantasy-i-us.nes';
-    if (! str_starts_with($ff1Path, '/')) {
-        $local = "$root/$ff1Path";
-        if (is_file($local) && is_readable($local)) {
-            Configuration::setRomPath('i', $local);
-        }
-    }
-}
-
-$ff1Path = Configuration::getRomPath('i');
-if ($ff1Path !== null && is_readable($ff1Path)) {
-    Configuration::setRomPath('i', $ff1Path, 'US');
-    Configuration::setDefaultRomVersion('US', title: 'i');
-}
-
-Configuration::setDefaultRomVersion('NeoDemiforce');
+$roms = $root . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR;
 foreach ([
-             'NeoDemiforce' => ['FF2_NEODEMIFORCE_ROM_PATH', 'ff2-demiforce.zip'],
-             'ChaosRush' => ['FF2_CHAOSRUSH_ROM_PATH', 'ff2-chaosrush.zip'],
-         ] as $version => [$variable, $fixture]) {
-    $path = getenv($variable);
-    if ($path === false && is_file($root . '/data/private/' . $fixture)) {
-        $path = $root . '/data/private/' . $fixture;
-    }
-    if ($path === false && $isDdev) {
-        $local = "$root/test-files/$fixture";
-        $path = is_file($local) ? $local : "$root/vendor/slothsoft/final-fantasy/test-files/$fixture";
-    }
-    if ($path !== false && $path !== '' && is_readable($path)) {
+             ['i', null, 'final-fantasy-i-us.nes'],
+             ['i', 'US', 'final-fantasy-i-us.nes'],
+             ['ii', 'NeoDemiforce', 'ff2-demiforce.zip'],
+             ['ii', 'ChaosRush', 'ff2-chaosrush.zip'],
+         ] as [$title, $version, $file]) {
+    if (is_readable($roms . $file)) {
         try {
-            Configuration::setRomPath('ii', $path, $version);
+            Configuration::setRomPath($title, $roms . $file, $version);
         } catch (\InvalidArgumentException|\RuntimeException $exception) {
-            error_log('Final Fantasy II configuration: ' . $exception->getMessage());
+            error_log("Final Fantasy $title configuration: " . $exception->getMessage());
         }
     }
 }
+Configuration::setDefaultRomVersion('US', title: 'i');
+Configuration::setDefaultRomVersion('NeoDemiforce');
 
 if ($file = getenv('MYSQL_ROOT_PASSWORD_FILE') and $password = file_get_contents($file)) {
     Client::setDefaultAuthority(new Authority('mysql', 'root', $password));

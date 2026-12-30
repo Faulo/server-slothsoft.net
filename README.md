@@ -22,10 +22,8 @@ the learnable spells and enemy-only moves that the enemy uses, with the
 level of each action shown next to its name.
 The Spells page uses the learned spell labels stored in the ROM.
 
-Set `FF2_NEODEMIFORCE_ROM_PATH` and `FF2_CHAOSRUSH_ROM_PATH` to private ROM
-files or ZIPs in the PHP runtime. In DDEV the site also checks `test-files/`
-for `ff2-demiforce.zip` and `ff2-chaosrush.zip`, then looks in the installed
-package's fixture directory. The web document root is `html/`.
+The site reads the two editions from `data/private/ff2-demiforce.zip` and
+`data/private/ff2-chaosrush.zip`. The web document root is `html/`.
 
 To develop both repositories together, use the ignored
 `.ddev/docker-compose.final-fantasy.local.yaml` configuration to bind mount
@@ -181,21 +179,16 @@ whose slots all contain the same move. The Escape check row shows the earliest
 party leader level at which the enemy can flee at starting morale, or
 `morale` when its morale must be lowered first.
 
-Set `FF1_ROM_PATH` to a private readable original US ROM in the PHP runtime.
-In DDEV, the site defaults to `data/private/final-fantasy-i-us.nes` when no
-explicit path is configured. Use an absolute path inside the web container
-for an override. Keep the ROM under the private data directory or elsewhere
-outside the public document root. Without a readable ROM the overview remains
-accessible and reference and editor pages display an unavailable message.
+The site reads the original US ROM from `data/private/final-fantasy-i-us.nes`.
+Without a readable ROM the overview remains accessible and reference and editor
+pages display an unavailable message.
 The site registers that path as the `US` alias. Existing page URLs use it by
 default. Adding `?version=US` selects it explicitly and keeps the alias in
 navigation, graphics requests, and editor form URLs.
 
-Production stores the private ROM at `/var/www/data/private/final-fantasy-i-us.nes`
-in the persistent `slothsoft_farah-data` volume. Set `FF1_ROM_PATH` on the
-`slothsoft_frontend` service to that path, including when redeploying the stack.
-The web document root is `/var/www/html`; the ROM is outside it and is not part
-of the application image or Jenkins publication.
+All ROMs live in `data/private/`, outside the public document root and the
+application image. Production keeps them at `/var/www/data/private/` in the
+persistent `slothsoft_farah-data` volume. No environment variables are involved.
 
 The site requires the stable `slothsoft/final-fantasy` 2.0 and
 `slothsoft/savegame` 1.6 releases. The Final Fantasy package is resolved through

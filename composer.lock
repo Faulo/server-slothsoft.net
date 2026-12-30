@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f2ceec5e13bd09f1dd8a97224f215ffe",
+    "content-hash": "047449191ef12e60ffc8abf37fac9d33",
     "packages": [
         {
             "name": "guzzlehttp/psr7",
@@ -1443,16 +1443,16 @@
         },
         {
             "name": "slothsoft/farah",
-            "version": "2.0.0-RC2",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-farah.git",
-                "reference": "acb15d9971d4e1d7ccb5ab3d41e51fb9afb9b96d"
+                "reference": "2b66a0d9b0750d7ebf65e113fe66c67b582d33fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-farah/zipball/acb15d9971d4e1d7ccb5ab3d41e51fb9afb9b96d",
-                "reference": "acb15d9971d4e1d7ccb5ab3d41e51fb9afb9b96d",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-farah/zipball/2b66a0d9b0750d7ebf65e113fe66c67b582d33fc",
+                "reference": "2b66a0d9b0750d7ebf65e113fe66c67b582d33fc",
                 "shasum": ""
             },
             "require": {
@@ -1484,6 +1484,7 @@
             "suggest": {
                 "ext-ds": "*"
             },
+            "default-branch": true,
             "bin": [
                 "scripts/farah-asset",
                 "scripts/farah-page"
@@ -1521,10 +1522,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Faulo/slothsoft-farah/issues",
-                "source": "https://github.com/Faulo/slothsoft-farah/tree/2.0.0-RC2"
+                "source": "https://github.com/Faulo/slothsoft-farah/tree/main"
             },
-            "time": "2026-12-29T11:43:43+00:00",
-            "published-time": "2026-12-29T13:02:16+00:00"
+            "time": "2026-12-29T14:04:02+00:00",
+            "published-time": "2026-12-29T14:04:08+00:00"
         },
         {
             "name": "slothsoft/final-fantasy",
@@ -1532,12 +1533,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-final-fantasy.git",
-                "reference": "72c791c9214da73ab81d5208ed3ba61ec3acf534"
+                "reference": "9d69cbcaf962103af30b786510dd28c97e4554dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/72c791c9214da73ab81d5208ed3ba61ec3acf534",
-                "reference": "72c791c9214da73ab81d5208ed3ba61ec3acf534",
+                "url": "https://api.github.com/repos/Faulo/slothsoft-final-fantasy/zipball/9d69cbcaf962103af30b786510dd28c97e4554dd",
+                "reference": "9d69cbcaf962103af30b786510dd28c97e4554dd",
                 "shasum": ""
             },
             "require": {
@@ -1593,8 +1594,8 @@
                 "issues": "https://github.com/Faulo/slothsoft-final-fantasy/issues",
                 "source": "https://github.com/Faulo/slothsoft-final-fantasy/tree/main"
             },
-            "time": "2026-12-29T20:12:38+00:00",
-            "published-time": "2026-12-29T20:12:45+00:00"
+            "time": "2026-12-29T23:13:08+00:00",
+            "published-time": "2026-12-29T23:17:25+00:00"
         },
         {
             "name": "slothsoft/savegame",
@@ -3869,7 +3870,7 @@
         },
         {
             "name": "slothsoft/farah-testing",
-            "version": "2.0.0-RC2",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Faulo/slothsoft-farah-testing.git",
@@ -3901,6 +3902,7 @@
             "require-dev": {
                 "phpstan/phpstan": "^2.3.2"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3929,10 +3931,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Faulo/slothsoft-farah-testing/issues",
-                "source": "https://github.com/Faulo/slothsoft-farah-testing/tree/2.0.0-RC2"
+                "source": "https://github.com/Faulo/slothsoft-farah-testing/tree/main"
             },
             "time": "2026-12-29T11:43:31+00:00",
-            "published-time": "2026-12-29T13:02:39+00:00"
+            "published-time": "2026-12-29T11:43:55+00:00"
         },
         {
             "name": "symfony/browser-kit",
@@ -5547,8 +5549,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "slothsoft/farah": 5,
-        "slothsoft/farah-testing": 5,
+        "slothsoft/farah": 20,
+        "slothsoft/farah-testing": 20,
         "slothsoft/final-fantasy": 20
     },
     "prefer-stable": false,

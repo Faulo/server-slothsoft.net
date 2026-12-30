@@ -20,14 +20,14 @@
         "ext-dom": "*",
         "slothsoft/chat": "^1.1.9",
         "slothsoft/core": "^1.17.1",
-        "slothsoft/farah": "^2.0.0-RC2",
+        "slothsoft/farah": "@dev",
         "slothsoft/final-fantasy": "@dev",
         "slothsoft/sse": "^1.12.2"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.3.4",
         "phpunit/phpunit": "^10.5.67",
-        "slothsoft/farah-testing": "^2.0.0-RC2"
+        "slothsoft/farah-testing": "@dev"
     },
     "autoload-dev": {
         "classmap": [
